@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fit3 Hub: Ứng dụng đồng hành cho Galaxy Fit 3</title>
-  <meta name="description" content="Tải Fit3 Hub APK cho Samsung Galaxy Fit 3 (SM-R390): bản đồ dẫn đường, biển báo QCVN, bàn phím Telex, xem ảnh tin nhắn và ứng dụng AMOLED.">
+  <meta name="description" content="Tải Fit3 Hub APK cho Samsung Galaxy Fit 3 (SM-R390): bản đồ dẫn đường, biển báo QCVN, 2FA Offline, bàn phím Telex, xem ảnh tin nhắn và ứng dụng AMOLED.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,22 +12,45 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="wrap">
-    <nav class="site-nav" aria-label="Điều hướng chính">
-      <a class="brand" href="#top">Fit3 Hub</a>
-      <div class="nav-links">
-        <a class="nav-link" href="#tinh-nang">Tính năng</a>
-        <a class="nav-link" href="#cai-dat">Cài đặt</a>
-        <a class="btn-nav" href="https://github.com/trungdzid3/fit3-map-releases/releases/latest" data-apk-download>Tải APK</a>
-      </div>
-    </nav>
+  <canvas id="threeui-bg" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="brand" href="#top">
+          <svg class="brand-logo" viewBox="0 0 108 108" width="34" height="34" aria-hidden="true">
+            <defs>
+              <linearGradient id="fit3-logo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0F77FF"/>
+                <stop offset="100%" stop-color="#4060FF"/>
+              </linearGradient>
+            </defs>
+            <rect width="108" height="108" rx="26" fill="url(#fit3-logo-bg)"/>
+            <path d="M54,28 A26,26 0 1,1 53.9,28 Z" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="5.5"/>
+            <path d="M54,36 L67,65 L54,58 L41,65 Z" fill="#FFFFFF"/>
+            <path d="M54,68 A4.2,4.2 0 1,1 53.9,68 Z" fill="#32BF55"/>
+          </svg>
+          <span>Fit3 Hub</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="#tinh-nang">Tính năng</a>
+          <a class="nav-link" href="#ung-dung">Kho ứng dụng</a>
+          <a class="nav-link" href="#cai-dat">Cài đặt</a>
+          <a class="btn-nav" href="https://github.com/trungdzid3/fit3-map-releases/releases/latest" data-apk-download>Tải APK</a>
+        </div>
+      </nav>
+    </div>
   </header>
 
-  <main id="top" class="wrap">
+  <main id="top" class="site-main wrap">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>Samsung Galaxy Fit 3 (SM-R390)</span>
+        </div>
         <h1 id="hero-heading" class="hero-title">Fit3 Hub cho Galaxy Fit 3</h1>
-        <p class="hero-lead">Bản đồ dẫn đường, mặt đồng hồ và ứng dụng tiếng Việt.</p>
+        <p class="hero-lead">Dẫn đường bản đồ, cảnh báo biển báo QCVN, 2FA Offline, bàn phím Telex, xem ảnh thông báo và kho ứng dụng AMOLED tiếng Việt tối ưu pin.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://github.com/trungdzid3/fit3-map-releases/releases/latest" data-apk-download>Tải Fit3 Hub (.apk)</a>
           <a class="btn-secondary" href="https://github.com/trungdzid3/fit3-map-releases/releases/latest" target="_blank" rel="noopener">Xem bản phát hành</a>
@@ -38,82 +61,166 @@
         </p>
       </div>
 
-      <div class="hero-visual" aria-label="Minh họa giao diện dẫn đường trên Galaxy Fit 3">
-        <div class="watch-rig">
-          <div class="watch-strap"></div>
-          <div class="watch-body">
-            <div class="watch-screen">
-              <div class="watch-top">
-                <span>11:53</span>
-                <span>4,2 km</span>
-              </div>
-              <div class="watch-signs">
-                <div class="sign-limit">50</div>
-                <div class="sign-speed">42 km/h</div>
-              </div>
-              <div class="watch-route">
-                <svg class="route-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <path d="M22 54V26a6 6 0 0 1 6-6h20" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M40 12l10 8-10 8" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="watch-banner">
-                <div class="watch-dist">150 m</div>
-                <div class="watch-street">Nguyễn Huệ</div>
-              </div>
-            </div>
-          </div>
-          <div class="watch-strap watch-strap-bottom"></div>
+      <div class="hero-visual" aria-label="Mô hình 3D Galaxy Fit 3 chạy giao diện Fit3 Hub">
+        <div class="watch-stage-wrap">
+          <div id="threeui-watch" class="watch-stage" role="img" aria-label="Mô hình 3D đồng hồ Galaxy Fit 3 tương tác"></div>
         </div>
+        <div class="mode-switcher" role="group" aria-label="Chuyển màn hình demo từ APK">
+          <button type="button" class="mode-btn is-active" data-watch-mode="map" aria-pressed="true">Bản đồ</button>
+          <button type="button" class="mode-btn" data-watch-mode="hud" aria-pressed="false">HUD Lái xe</button>
+          <button type="button" class="mode-btn" data-watch-mode="totp" aria-pressed="false">2FA Offline</button>
+          <button type="button" class="mode-btn" data-watch-mode="apps" aria-pressed="false">Kho ứng dụng</button>
+        </div>
+        <p class="drag-hint">Kéo để xoay 3D · Chọn nút trên để xem giao diện thật từ APK</p>
       </div>
     </section>
 
     <section id="tinh-nang" class="section" aria-labelledby="features-heading">
-      <h2 id="features-heading" class="section-title">Tính năng chính</h2>
-      <p class="section-lead">Tối ưu cho Samsung Galaxy Fit 3 (SM-R390) với giao diện nền đen AMOLED tiết kiệm pin.</p>
+      <div class="section-head">
+        <h2 id="features-heading" class="section-title">Tính năng chính</h2>
+        <p class="section-lead">Thiết kế nền đen AMOLED thuần khiết giúp giữ thời lượng pin tương đương firmware gốc trên Galaxy Fit 3.</p>
+      </div>
       <div class="feature-grid">
-        <article class="feature-item">
+        <article class="glass-card feature-item">
+          <span class="feature-index">01</span>
           <h3 class="feature-title">Dẫn đường &amp; biển báo QCVN</h3>
-          <p class="feature-desc">Bản đồ trực quan, khoảng cách đèn đỏ, camera tốc độ và đầy đủ biển cấm hỗ trợ WazeMod cùng OSM.</p>
+          <p class="feature-desc">Bản đồ trực quan, khoảng cách đèn đỏ, camera tốc độ, giới hạn kế tiếp và đầy đủ biển cấm hỗ trợ WazeMod cùng OSM.</p>
         </article>
-        <article class="feature-item">
+        <article class="glass-card feature-item">
+          <span class="feature-index">02</span>
           <h3 class="feature-title">Telex &amp; xem ảnh thông báo</h3>
           <p class="feature-desc">Gõ trả lời tiếng Việt có dấu và mở xem ảnh trực tiếp trong thông báo Zalo, Messenger, Telegram, WhatsApp.</p>
         </article>
-        <article class="feature-item">
+        <article class="glass-card feature-item">
+          <span class="feature-index">03</span>
           <h3 class="feature-title">Mặt đồng hồ tùy biến</h3>
           <p class="feature-desc">Xem trước trực quan, quản lý thư viện mặt đồng hồ .bin và lưu vào thư mục tự chọn trên điện thoại.</p>
         </article>
-        <article class="feature-item">
-          <h3 class="feature-title">Kho ứng dụng AMOLED</h3>
-          <p class="feature-desc">Cài nhanh 2FA Offline, Ghi chú, Lịch âm, Ví QR, Flappy Bird và quản lý trực tiếp trên vòng đeo.</p>
+        <article class="glass-card feature-item">
+          <span class="feature-index">04</span>
+          <h3 class="feature-title">2FA Offline &amp; ứng dụng AMOLED</h3>
+          <p class="feature-desc">Xác thực hai lớp chạy độc lập 30 giây, giữ để chép mã sang điện thoại cùng kho tiện ích và trò chơi nhẹ pin.</p>
         </article>
-        <article class="feature-item">
+        <article class="glass-card feature-item">
+          <span class="feature-index">05</span>
           <h3 class="feature-title">Nhà thông minh qua BLE</h3>
-          <p class="feature-desc">Điều khiển thiết bị Tuya, Kasa, Home Assistant bằng cầu nối im lặng không hao pin chờ.</p>
+          <p class="feature-desc">Điều khiển thiết bị Tuya, Kasa, Home Assistant bằng cầu nối im lặng không gây phiền ở thanh thông báo.</p>
         </article>
-        <article class="feature-item">
+        <article class="glass-card feature-item">
+          <span class="feature-index">06</span>
           <h3 class="feature-title">Quay lại bản gốc bất cứ lúc nào</h3>
           <p class="feature-desc">Tải lại firmware gốc Samsung từ máy chủ ngay trong ứng dụng khi muốn gỡ toàn bộ tùy chỉnh.</p>
         </article>
       </div>
     </section>
 
+    <section id="ung-dung" class="section" aria-labelledby="apps-heading">
+      <div class="section-head">
+        <h2 id="apps-heading" class="section-title">Kho ứng dụng tích hợp</h2>
+        <p class="section-lead">Toàn bộ biểu tượng được trích xuất trực tiếp từ bộ cài APK Fit3 Hub, tối ưu hiển thị sắc nét trên màn hình AMOLED.</p>
+      </div>
+      <div class="apps-grid">
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_map.png" alt="Biểu tượng Bản đồ" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Bản đồ &amp; HUD</h3>
+            <p class="app-desc">Dẫn đường vector và cảnh báo biển báo giao thông theo thời gian thực.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_totp.png" alt="Biểu tượng 2FA Offline" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">2FA Offline</h3>
+            <p class="app-desc">Mã xác thực 6 số độc lập chu kỳ 30 giây, hỗ trợ quét QR nhanh.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_notes.png" alt="Biểu tượng Ghi chú" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Ghi chú &amp; Việc cần làm</h3>
+            <p class="app-desc">Đồng bộ danh sách ghi nhớ ngắn gọn xem nhanh trên cổ tay.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_amlich.png" alt="Biểu tượng Lịch âm" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Lịch âm Việt Nam</h3>
+            <p class="app-desc">Tra cứu ngày âm dương, can chi và sự kiện rằm, mùng một.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_qr.png" alt="Biểu tượng Ví QR" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Ví QR</h3>
+            <p class="app-desc">Lưu mã QR thanh toán và thẻ thành viên mở nhanh một chạm.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_smarthome.png" alt="Biểu tượng Nhà thông minh" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Nhà thông minh</h3>
+            <p class="app-desc">Bật tắt đèn và ngữ cảnh Tuya, Kasa, Home Assistant qua BLE.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_calc.png" alt="Biểu tượng Máy tính" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Máy tính</h3>
+            <p class="app-desc">Tính nhẩm nhanh gọn trực tiếp trên màn hình cảm ứng Fit 3.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_flappy.png" alt="Biểu tượng Flappy Bird" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">Flappy Bird</h3>
+            <p class="app-desc">Trò chơi giải trí mượt mà tối ưu khung hình cho vòng đeo.</p>
+          </div>
+        </article>
+        <article class="glass-card app-tile">
+          <div class="app-icon-wrap">
+            <img class="app-icon" src="assets/icons/ic_app_2048.png" alt="Biểu tượng 2048" width="46" height="46" loading="lazy">
+          </div>
+          <div class="app-meta">
+            <h3 class="app-name">2048</h3>
+            <p class="app-desc">Game xếp số kinh điển điều khiển vuốt bốn hướng nhẹ pin.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="cai-dat" class="section" aria-labelledby="install-heading">
-      <h2 id="install-heading" class="section-title">Cài đặt trong 3 bước</h2>
-      <p class="section-lead">Yêu cầu điện thoại Android 8.0 trở lên và Galaxy Fit 3 đã ghép đôi Bluetooth.</p>
+      <div class="section-head">
+        <h2 id="install-heading" class="section-title">Cài đặt trong 3 bước</h2>
+        <p class="section-lead">Yêu cầu điện thoại Android 8.0 trở lên và Galaxy Fit 3 đã ghép đôi Bluetooth.</p>
+      </div>
       <ol class="steps-list">
-        <li class="step-item">
+        <li class="glass-card step-item">
           <span class="step-num">1</span>
           <h3 class="step-title">Tải và cài APK</h3>
           <p class="step-desc">Bấm nút tải phía trên để lấy tệp Fit3-Map.apk mới nhất, mở tệp và xác nhận cài đặt.</p>
         </li>
-        <li class="step-item">
+        <li class="glass-card step-item">
           <span class="step-num">2</span>
           <h3 class="step-title">Cấp quyền &amp; chọn đồng hồ</h3>
           <p class="step-desc">Cho phép Bluetooth, GPS và Đọc thông báo, sau đó chọn Galaxy Fit 3 từ danh sách thiết bị.</p>
         </li>
-        <li class="step-item">
+        <li class="glass-card step-item">
           <span class="step-num">3</span>
           <h3 class="step-title">Cập nhật Firmware</h3>
           <p class="step-desc">Giữ pin trên 50%, mở mục Firmware trong ứng dụng để cập nhật và sử dụng toàn bộ tính năng.</p>
@@ -122,14 +229,19 @@
     </section>
   </main>
 
-  <footer class="wrap site-footer">
-    <div class="footer-meta">Fit3 Hub dành cho Samsung Galaxy Fit 3 (SM-R390, R390XXU0AZA3).</div>
-    <div class="footer-actions">
-      <a class="footer-link" href="https://github.com/trungdzid3/fit3-map-releases/releases" target="_blank" rel="noopener">Lịch sử phiên bản</a>
-      <a class="btn-nav" href="https://github.com/trungdzid3/fit3-map-releases/releases/latest" data-apk-download>Tải bản mới nhất</a>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-meta">Fit3 Hub dành cho Samsung Galaxy Fit 3 (SM-R390, R390XXU0AZA3).</div>
+      <div class="footer-actions">
+        <a class="footer-link" href="https://github.com/trungdzid3/fit3-map-releases/releases" target="_blank" rel="noopener">Lịch sử phiên bản</a>
+        <a class="btn-nav" href="https://github.com/trungdzid3/fit3-map-releases/releases/latest" data-apk-download>Tải bản mới nhất</a>
+      </div>
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="watch-demo.js" defer></script>
+  <script src="three-scene.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

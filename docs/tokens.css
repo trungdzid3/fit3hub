@@ -1,67 +1,41 @@
-/* Hallmark · v2.0.0 | theme: originos-design-md | genre: modern-minimal | job: download | signature: live-apk-release-hero */
-/* critique: semantic color and typography tokens locked to DESIGN.md for light and dark schemes */
+/* ThreeUI AMOLED Dark Glass Palette for Fit3 Hub */
 
 :root {
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --bg-page: #f2f2f5;
-  --surface: #ffffff;
-  --surface-elevated: #f8f9fb;
-  --edge: rgba(20, 23, 31, 0.1);
-  --edge-strong: rgba(20, 23, 31, 0.18);
+  --bg-deep: #07090f;
+  --bg-canvas: #0b0f1a;
+  --bg-elevated: #0f1626;
 
-  --text-primary: #14171f;
-  --text-secondary: #4e5668;
-  --text-muted: #5c6476;
+  --surface-glass: rgba(15, 22, 38, 0.64);
+  --surface-glass-hover: rgba(20, 30, 52, 0.78);
+  --surface-nav: rgba(7, 9, 15, 0.72);
+  --surface-pill: rgba(15, 22, 38, 0.76);
 
-  --accent: #0f77ff;
-  --accent-hover: #0962d8;
-  --accent-fg: #ffffff;
-  --accent-soft: rgba(15, 119, 255, 0.1);
+  --edge-glass: rgba(148, 163, 184, 0.16);
+  --edge-strong: rgba(148, 163, 184, 0.28);
+  --edge-glow: rgba(56, 189, 248, 0.42);
 
-  --green-soft: #d6f2dd;
-  --green-fg: #195f2a;
+  --accent-cyan: #06b6d4;
+  --accent-blue: #2563eb;
+  --accent-sky: #38bdf8;
+  --accent-violet: #7c3aed;
+  --accent-green: #22c55e;
+  --accent-green-soft: rgba(34, 197, 94, 0.14);
+  --accent-green-edge: rgba(34, 197, 94, 0.34);
 
-  --watch-bezel: #151820;
-  --watch-screen: #050608;
-  --watch-ink: #f4f6fa;
-  --watch-muted: #a9b2c3;
-  --watch-panel: #161b24;
-  --watch-sign-red: #d92d20;
-  --watch-sign-bg: #ffffff;
-  --watch-sign-ink: #14171f;
-  --watch-speed-blue: #0f77ff;
-  --watch-route-glow: #38bdf8;
-  --watch-band: #252a34;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
 
-  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-lg: 22px;
   --radius-md: 16px;
+  --radius-sm: 12px;
   --radius-pill: 999px;
-  --container-max: 1120px;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-page: #0e1015;
-    --surface: #181b22;
-    --surface-elevated: #21252f;
-    --edge: rgba(255, 255, 255, 0.1);
-    --edge-strong: rgba(255, 255, 255, 0.2);
-
-    --text-primary: #f0f3f8;
-    --text-secondary: #b0b8c9;
-    --text-muted: #9aa3b5;
-
-    --accent: #4d9aff;
-    --accent-hover: #6badff;
-    --accent-fg: #0b1220;
-    --accent-soft: rgba(77, 154, 255, 0.16);
-
-    --green-soft: rgba(63, 209, 101, 0.16);
-    --green-fg: #7ce899;
-
-    --watch-bezel: #272c38;
-    --watch-band: #1a1e26;
-  }
+  --container-max: 1160px;
+  --shadow-glow-blue: 0 12px 36px rgba(37, 99, 235, 0.32);
+  --shadow-glow-cyan: 0 0 80px rgba(6, 182, 212, 0.16);
 }

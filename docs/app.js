@@ -10,6 +10,26 @@
     return day + "/" + month + "/" + d.getFullYear();
   }
 
+  function initModeButtons() {
+    var buttons = document.querySelectorAll("[data-watch-mode]");
+    if (!buttons.length) return;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        var mode = this.getAttribute("data-watch-mode");
+        for (var j = 0; j < buttons.length; j++) {
+          var active = buttons[j] === this;
+          buttons[j].classList.toggle("is-active", active);
+          buttons[j].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (window.Fit3WatchDemo && typeof window.Fit3WatchDemo.setMode === "function") {
+          window.Fit3WatchDemo.setMode(mode);
+        }
+      });
+    }
+  }
+
+  initModeButtons();
+
   fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
