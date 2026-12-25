@@ -1,22 +1,27 @@
 /* Hallmark · v2.0.0 | theme: dual-studio-fit3 | genre: modern-minimal | job: download | signature: 3d-silver-galaxy-fit3 */
-/* critique: dual light and dark studio hardware theme with procedural softbox 3D Galaxy Fit 3 and accurate APK demos */
+/* critique: atmospheric studio-grid backdrop, asymmetric bento hierarchy, GLSL caustic 3D Galaxy Fit 3 with three finishes and dual themes */
 
 :root {
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --bg-page: #f5f7fa;
-  --surface: #ffffff;
-  --surface-subtle: #eef2f7;
-  --surface-nav: #f5f7fa;
-  --stage-bg: #eef2f8;
-  --stage-radial: #ffffff;
-  --edge: rgba(17, 24, 39, 0.09);
-  --edge-strong: rgba(17, 24, 39, 0.18);
+  --bg-page: #f5f7fb;
+  --bg-bloom-a: rgba(11, 99, 214, 0.085);
+  --bg-bloom-b: rgba(14, 165, 233, 0.065);
+  --bg-grid-line: rgba(17, 24, 39, 0.04);
 
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #5b6472;
+  --surface: #ffffff;
+  --surface-subtle: #eef2f8;
+  --surface-elevated: #f2f5fa;
+  --surface-nav: rgba(245, 247, 251, 0.94);
+  --stage-bg: #edf1f8;
+  --stage-radial: #ffffff;
+  --edge: rgba(17, 24, 39, 0.08);
+  --edge-strong: rgba(17, 24, 39, 0.17);
+
+  --text-primary: #10192b;
+  --text-secondary: #475569;
+  --text-muted: #5b6678;
 
   --accent: #0b63d6;
   --accent-hover: #084fad;
@@ -26,12 +31,16 @@
   --green-soft: #dcfce7;
   --green-fg: #166534;
 
-  --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.04);
-  --shadow-card-hover: 0 12px 30px rgba(17, 24, 39, 0.08);
-  --shadow-btn: 0 6px 18px rgba(11, 99, 214, 0.24);
-  --shadow-btn-hover: 0 10px 24px rgba(11, 99, 214, 0.32);
-  --shadow-watch: 0 22px 48px rgba(17, 24, 39, 0.16);
-  --shadow-icon: 0 2px 8px rgba(17, 24, 39, 0.08);
+  --swatch-silver: #e2e7f0;
+  --swatch-graphite: #2b3240;
+  --swatch-rose: #e7c5bc;
+
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 14px 34px rgba(15, 23, 42, 0.09);
+  --shadow-btn: 0 8px 20px rgba(11, 99, 214, 0.24);
+  --shadow-btn-hover: 0 12px 28px rgba(11, 99, 214, 0.34);
+  --shadow-watch: 0 24px 52px rgba(15, 23, 42, 0.16);
+  --shadow-icon: 0 2px 10px rgba(15, 23, 42, 0.09);
 
   --watch-fallback-bezel: #e5e9f0;
   --watch-fallback-inner: #111318;
@@ -41,18 +50,23 @@
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-pill: 999px;
-  --container-max: 1120px;
+  --container-max: 1140px;
 }
 
 :root[data-theme="dark"] {
-  --bg-page: #090c12;
-  --surface: #121722;
-  --surface-subtle: #181f2e;
-  --surface-nav: #090c12;
-  --stage-bg: #0f1524;
-  --stage-radial: #18233a;
-  --edge: rgba(148, 163, 184, 0.14);
-  --edge-strong: rgba(148, 163, 184, 0.28);
+  --bg-page: #070b12;
+  --bg-bloom-a: rgba(75, 141, 248, 0.14);
+  --bg-bloom-b: rgba(6, 182, 212, 0.1);
+  --bg-grid-line: rgba(148, 163, 184, 0.055);
+
+  --surface: #101622;
+  --surface-subtle: #161f30;
+  --surface-elevated: #182235;
+  --surface-nav: rgba(7, 11, 18, 0.94);
+  --stage-bg: #0c1322;
+  --stage-radial: #16243d;
+  --edge: rgba(148, 163, 184, 0.13);
+  --edge-strong: rgba(148, 163, 184, 0.26);
 
   --text-primary: #f1f5f9;
   --text-secondary: #a1b0c4;
@@ -61,17 +75,17 @@
   --accent: #4b8df8;
   --accent-hover: #6aa1fa;
   --accent-fg: #07101f;
-  --accent-soft: rgba(59, 130, 246, 0.18);
+  --accent-soft: rgba(75, 141, 248, 0.18);
 
   --green-soft: rgba(34, 197, 94, 0.16);
   --green-fg: #86efac;
 
-  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.36);
-  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.52);
-  --shadow-btn: 0 8px 24px rgba(59, 130, 246, 0.28);
-  --shadow-btn-hover: 0 12px 28px rgba(59, 130, 246, 0.38);
-  --shadow-watch: 0 24px 56px rgba(0, 0, 0, 0.56);
-  --shadow-icon: 0 4px 14px rgba(0, 0, 0, 0.34);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 16px 40px rgba(0, 0, 0, 0.54);
+  --shadow-btn: 0 8px 26px rgba(75, 141, 248, 0.28);
+  --shadow-btn-hover: 0 12px 32px rgba(75, 141, 248, 0.4);
+  --shadow-watch: 0 26px 60px rgba(0, 0, 0, 0.6);
+  --shadow-icon: 0 4px 14px rgba(0, 0, 0, 0.36);
 
   --watch-fallback-bezel: #272f40;
   --watch-fallback-inner: #0a0e16;

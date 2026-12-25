@@ -58,12 +58,59 @@
         if (window.Fit3WatchDemo && typeof window.Fit3WatchDemo.setMode === "function") {
           window.Fit3WatchDemo.setMode(mode);
         }
+        if (window.Fit3ThreeScene && typeof window.Fit3ThreeScene.pulseFlip === "function") {
+          window.Fit3ThreeScene.pulseFlip();
+        }
       });
+    }
+  }
+
+  function initFinishSwatches() {
+    var buttons = document.querySelectorAll("[data-watch-finish]");
+    if (!buttons.length) return;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        var finish = this.getAttribute("data-watch-finish");
+        for (var j = 0; j < buttons.length; j++) {
+          var active = buttons[j] === this;
+          buttons[j].classList.toggle("is-active", active);
+          buttons[j].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (window.Fit3ThreeScene && typeof window.Fit3ThreeScene.setFinish === "function") {
+          window.Fit3ThreeScene.setFinish(finish);
+        }
+      });
+    }
+  }
+
+  function initScrollReveal() {
+    var els = document.querySelectorAll("[data-reveal]");
+    if (!els.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      for (var i = 0; i < els.length; i++) els[i].classList.add("is-visible");
+      return;
+    }
+
+    document.documentElement.classList.add("js");
+    var io = new IntersectionObserver(function (entries) {
+      for (var k = 0; k < entries.length; k++) {
+        if (entries[k].isIntersecting) {
+          entries[k].target.classList.add("is-visible");
+          io.unobserve(entries[k].target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+    for (var j = 0; j < els.length; j++) {
+      io.observe(els[j]);
     }
   }
 
   initThemeToggle();
   initModeButtons();
+  initFinishSwatches();
+  initScrollReveal();
 
   fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
     .then(function (res) {
