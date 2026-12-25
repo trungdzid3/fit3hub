@@ -1,0 +1,67 @@
+/* Hallmark · v2.0.0 | theme: originos-design-md | genre: modern-minimal | job: download | signature: live-apk-release-hero */
+/* critique: semantic color and typography tokens locked to DESIGN.md for light and dark schemes */
+
+:root {
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bg-page: #f2f2f5;
+  --surface: #ffffff;
+  --surface-elevated: #f8f9fb;
+  --edge: rgba(20, 23, 31, 0.1);
+  --edge-strong: rgba(20, 23, 31, 0.18);
+
+  --text-primary: #14171f;
+  --text-secondary: #4e5668;
+  --text-muted: #5c6476;
+
+  --accent: #0f77ff;
+  --accent-hover: #0962d8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(15, 119, 255, 0.1);
+
+  --green-soft: #d6f2dd;
+  --green-fg: #195f2a;
+
+  --watch-bezel: #151820;
+  --watch-screen: #050608;
+  --watch-ink: #f4f6fa;
+  --watch-muted: #a9b2c3;
+  --watch-panel: #161b24;
+  --watch-sign-red: #d92d20;
+  --watch-sign-bg: #ffffff;
+  --watch-sign-ink: #14171f;
+  --watch-speed-blue: #0f77ff;
+  --watch-route-glow: #38bdf8;
+  --watch-band: #252a34;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --container-max: 1120px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0e1015;
+    --surface: #181b22;
+    --surface-elevated: #21252f;
+    --edge: rgba(255, 255, 255, 0.1);
+    --edge-strong: rgba(255, 255, 255, 0.2);
+
+    --text-primary: #f0f3f8;
+    --text-secondary: #b0b8c9;
+    --text-muted: #9aa3b5;
+
+    --accent: #4d9aff;
+    --accent-hover: #6badff;
+    --accent-fg: #0b1220;
+    --accent-soft: rgba(77, 154, 255, 0.16);
+
+    --green-soft: rgba(63, 209, 101, 0.16);
+    --green-fg: #7ce899;
+
+    --watch-bezel: #272c38;
+    --watch-band: #1a1e26;
+  }
+}
