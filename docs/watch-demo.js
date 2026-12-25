@@ -138,51 +138,76 @@
   }
 
   function drawMapMode(c, elapsed) {
-    // Pure dark AMOLED vector base
-    c.fillStyle = "#080B10";
+    // True-to-APK bright daytime map ground (#EFECE6)
+    c.fillStyle = "#EFECE6";
     c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
-    // Subtle city blocks & scrolling road grid
-    var scroll = (elapsed * 22) % 88;
+    var scroll = (elapsed * 18) % 88;
+    var turnY = 146 + (scroll * 0.26 - 11);
+
     c.save();
-    c.strokeStyle = "#161E2B";
-    c.lineWidth = 6;
-    for (var gx = -24; gx <= LOGICAL_W + 40; gx += 64) {
-      c.beginPath();
-      c.moveTo(gx, 0);
-      c.lineTo(gx, LOGICAL_H);
-      c.stroke();
-    }
-    for (var gy = -88 + scroll; gy <= LOGICAL_H + 88; gy += 88) {
-      c.beginPath();
-      c.moveTo(0, gy);
-      c.lineTo(LOGICAL_W, gy);
-      c.stroke();
-    }
-
-    // Secondary arterials
-    c.strokeStyle = "#222D3F";
-    c.lineWidth = 10;
+    // Soft blue river channel (#B7D9FA)
+    c.fillStyle = "#B7D9FA";
     c.beginPath();
-    c.moveTo(128, 0);
-    c.lineTo(128, LOGICAL_H);
-    c.moveTo(0, 142 + (scroll * 0.35 - 15));
-    c.lineTo(LOGICAL_W, 142 + (scroll * 0.35 - 15));
-    c.stroke();
-
-    // Subtle park / river polygon tint
-    c.fillStyle = "rgba(16, 185, 129, 0.08)";
-    roundRectPath(c, 152, 52 + (scroll * 0.35 - 15), 86, 62, 10);
+    c.moveTo(222, 0);
+    c.bezierCurveTo(212, 120, 232, 230, 214, LOGICAL_H);
+    c.lineTo(LOGICAL_W, LOGICAL_H);
+    c.lineTo(LOGICAL_W, 0);
+    c.closePath();
     c.fill();
-    c.fillStyle = "rgba(14, 165, 233, 0.09)";
-    c.fillRect(216, 0, 40, LOGICAL_H);
 
-    // Route polyline with dark blue border and #1A73E8 fill
-    var turnY = 142 + (scroll * 0.35 - 15);
+    // Pale green parks (#D6EED3)
+    c.fillStyle = "#D6EED3";
+    roundRectPath(c, 150, 48 + (scroll * 0.26 - 11), 58, 72, 10);
+    c.fill();
+    roundRectPath(c, 18, 182 + (scroll * 0.26 - 11), 74, 54, 10);
+    c.fill();
+
+    // Subtle city block footprints
+    c.fillStyle = "#E5E2DA";
+    roundRectPath(c, 14, 14 + (scroll * 0.26 - 11), 54, 48, 6);
+    c.fill();
+    roundRectPath(c, 148, 178 + (scroll * 0.26 - 11), 56, 62, 6);
+    c.fill();
+    roundRectPath(c, 14, 248 + (scroll * 0.26 - 11), 84, 42, 6);
+    c.fill();
+
+    // Minor street grid casings (#D4D8E0) then white fills (#FFFFFF)
+    c.lineCap = "butt";
+    for (var pass = 0; pass < 2; pass++) {
+      c.strokeStyle = pass === 0 ? "#D4D8E0" : "#FFFFFF";
+      c.lineWidth = pass === 0 ? 10 : 7;
+      for (var gx = 64; gx <= 196; gx += 64) {
+        c.beginPath();
+        c.moveTo(gx, 0);
+        c.lineTo(gx, LOGICAL_H);
+        c.stroke();
+      }
+      for (var gy = -88 + scroll; gy <= LOGICAL_H + 88; gy += 88) {
+        c.beginPath();
+        c.moveTo(0, gy);
+        c.lineTo(222, gy);
+        c.stroke();
+      }
+    }
+
+    // Primary arterials (casing then crisp white fill)
+    for (var ap = 0; ap < 2; ap++) {
+      c.strokeStyle = ap === 0 ? "#CBD2DC" : "#FFFFFF";
+      c.lineWidth = ap === 0 ? 15 : 11;
+      c.beginPath();
+      c.moveTo(128, 0);
+      c.lineTo(128, LOGICAL_H);
+      c.moveTo(0, turnY);
+      c.lineTo(LOGICAL_W, turnY);
+      c.stroke();
+    }
+
+    // Route polyline with #1558B0 casing and vivid #1A73E8 fill
     c.lineCap = "round";
     c.lineJoin = "round";
 
-    c.strokeStyle = "#0F4BA8";
+    c.strokeStyle = "#1558B0";
     c.lineWidth = 12;
     c.beginPath();
     c.moveTo(128, 304);
@@ -191,7 +216,7 @@
     c.stroke();
 
     c.strokeStyle = "#1A73E8";
-    c.lineWidth = 7.5;
+    c.lineWidth = 8;
     c.beginPath();
     c.moveTo(128, 304);
     c.lineTo(128, turnY);
@@ -222,12 +247,12 @@
     c.fill();
     c.stroke();
 
-    // Navigation arrow at (128, 206)
+    // White-bordered #1A73E8 navigation arrow at (128, 198)
     var cx = 128;
-    var cy = 200;
-    c.fillStyle = "rgba(26, 115, 232, 0.24)";
+    var cy = 198;
+    c.fillStyle = "rgba(26, 115, 232, 0.2)";
     c.beginPath();
-    c.arc(cx, cy, 20, 0, Math.PI * 2);
+    c.arc(cx, cy, 19, 0, Math.PI * 2);
     c.fill();
 
     c.beginPath();
@@ -238,13 +263,13 @@
     c.closePath();
     c.fillStyle = "#1A73E8";
     c.strokeStyle = "#FFFFFF";
-    c.lineWidth = 2.5;
+    c.lineWidth = 2.6;
     c.lineJoin = "round";
     c.fill();
     c.stroke();
     c.restore();
 
-    // 1. Top center clock pill (y = 6..30)
+    // 1. Top center clock pill (y = 6..30, rgba(20,23,29,0.72))
     var clock = getClockString();
     roundRectPath(c, 96, 6, 64, 24, 12);
     c.fillStyle = "rgba(20, 23, 29, 0.72)";
@@ -264,42 +289,42 @@
     roundRectPath(c, 6, 151, 78, 21, 10.5);
     c.fillStyle = "#EA580C";
     c.fill();
-    c.strokeStyle = "rgba(255,255,255,0.9)";
+    c.strokeStyle = "rgba(255,255,255,0.92)";
     c.lineWidth = 1.2;
     c.stroke();
     c.fillStyle = "#FFFFFF";
     c.font = "700 10.5px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
     c.textBaseline = "middle";
-    c.fillText("↓40 · 180m", 45, 162);
+    c.fillText("↓40 180m", 45, 162);
 
     // 3. ETA pill (y = 224..250)
     roundRectPath(c, 50, 224, 156, 26, 13);
-    c.fillStyle = "rgba(16, 19, 24, 0.78)";
+    c.fillStyle = "rgba(16, 19, 24, 0.76)";
     c.fill();
-    c.strokeStyle = "rgba(255, 255, 255, 0.34)";
+    c.strokeStyle = "rgba(255, 255, 255, 0.36)";
     c.lineWidth = 1.2;
     c.stroke();
     c.fillStyle = "#FFFFFF";
     c.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("4,2 km · 9 phút", 128, 237.5);
+    c.fillText("4,2 km  9 phút", 128, 237.5);
 
     // WazeMod alert pill (y = 256..284)
-    roundRectPath(c, 38, 256, 180, 28, 13);
-    c.fillStyle = "rgba(16, 19, 24, 0.9)";
+    roundRectPath(c, 36, 256, 184, 28, 13);
+    c.fillStyle = "rgba(16, 19, 24, 0.88)";
     c.fill();
-    c.strokeStyle = "rgba(255, 193, 7, 0.85)";
-    c.lineWidth = 1.4;
+    c.strokeStyle = "rgba(255, 193, 7, 0.9)";
+    c.lineWidth = 1.5;
     c.stroke();
     c.fillStyle = "#FFD54F";
     c.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Cam tốc độ · 300m", 128, 270.5);
+    c.fillText("Cam tốc độ 300m", 128, 270.5);
 
-    // 4. Bottom translucent HUD panel (y = 290..402)
+    // 4. Bottom translucent dark-gray turn panel (y = 290..402)
     topRoundRectPath(c, 0, 290, LOGICAL_W, 112, 22);
-    c.fillStyle = "rgba(30, 34, 42, 0.84)";
+    c.fillStyle = "rgba(30, 34, 42, 0.86)";
     c.fill();
-    c.strokeStyle = "rgba(255, 255, 255, 0.28)";
+    c.strokeStyle = "rgba(255, 255, 255, 0.3)";
     c.lineWidth = 1.2;
     c.stroke();
 
@@ -331,7 +356,6 @@
     c.lineJoin = "round";
     c.stroke();
 
-    // Camera glyph inside QCVN warning triangle
     c.fillStyle = "#111827";
     roundRectPath(c, cx - 12, cy - 4, 18, 13, 3);
     c.fill();
@@ -370,20 +394,19 @@
   }
 
   function drawFreeDriveMode(c, elapsed) {
+    // Pure black AMOLED renderFreeDriveBitmap
     c.fillStyle = "#000000";
     c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
     var leftCx = 66;
     var rightCx = 182;
 
-    // Top clock
     c.fillStyle = "#F3F4F6";
     c.font = "700 20px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.fillText(getClockString(), LOGICAL_W / 2, 26);
 
-    // Row 1: Speed limit (50) + live speed (48 km/h)
     drawSpeedLimitCircle(c, leftCx, 98, 38, 50);
     var liveSpeed = 48 + Math.round(Math.sin(elapsed * 0.7) * 1);
     c.fillStyle = "#FFFFFF";
@@ -393,7 +416,6 @@
     c.font = "600 15px 'Be Vietnam Pro', sans-serif";
     c.fillText("km/h", rightCx, 128);
 
-    // Row 2: Speed camera QCVN warning triangle
     drawSpeedCamTriangle(c, leftCx, 198);
     c.fillStyle = "#FFFFFF";
     c.font = "700 32px 'Be Vietnam Pro', sans-serif";
@@ -402,7 +424,6 @@
     c.font = "600 14px 'Be Vietnam Pro', sans-serif";
     c.fillText("Cam tốc độ", rightCx, 218);
 
-    // Row 3: Traffic light
     drawTrafficLightBox(c, leftCx, 290, elapsed);
     c.fillStyle = "#FFFFFF";
     c.font = "700 32px 'Be Vietnam Pro', sans-serif";
@@ -411,7 +432,6 @@
     c.font = "600 14px 'Be Vietnam Pro', sans-serif";
     c.fillText("Đèn đỏ", rightCx, 312);
 
-    // Divider line at y = 344
     c.strokeStyle = "rgba(255,255,255,0.2)";
     c.lineWidth = 1.2;
     c.beginPath();
@@ -419,7 +439,6 @@
     c.lineTo(LOGICAL_W - 24, 344);
     c.stroke();
 
-    // Bottom road name
     c.fillStyle = "#F3F4F6";
     c.font = "700 18px 'Be Vietnam Pro', sans-serif";
     c.fillText("Tân Hòa Đông", LOGICAL_W / 2, 372);
@@ -441,7 +460,7 @@
     var progress = remainSec / 30;
     var code = formatPseudoTotp(periodIndex);
 
-    c.fillStyle = "#38BDF8";
+    c.fillStyle = "#4D9AFF";
     c.font = "700 14px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
     c.textBaseline = "middle";
@@ -449,24 +468,22 @@
 
     c.fillStyle = "#94A3B8";
     c.font = "500 13.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Google · fit3hub", LOGICAL_W / 2, 66);
+    c.fillText("Google fit3hub", LOGICAL_W / 2, 66);
 
-    // Big 6-digit code
     c.fillStyle = "#FFFFFF";
     c.font = "700 42px 'Be Vietnam Pro', sans-serif";
     c.fillText(code, LOGICAL_W / 2, 130);
 
-    // 30s animated countdown ring
     var ringCx = LOGICAL_W / 2;
     var ringCy = 236;
     var ringR = 54;
-    c.strokeStyle = "rgba(148, 163, 184, 0.22)";
+    c.strokeStyle = "rgba(148, 163, 184, 0.24)";
     c.lineWidth = 9;
     c.beginPath();
     c.arc(ringCx, ringCy, ringR, 0, Math.PI * 2);
     c.stroke();
 
-    var ringColor = remainSec <= 6 ? "#EF4444" : "#38BDF8";
+    var ringColor = remainSec <= 6 ? "#EF4444" : "#0F77FF";
     c.strokeStyle = ringColor;
     c.lineCap = "round";
     c.beginPath();
@@ -477,15 +494,14 @@
     c.font = "700 26px 'Be Vietnam Pro', sans-serif";
     c.fillText(Math.ceil(remainSec) + "s", ringCx, ringCy);
 
-    // Bottom hint pill
     roundRectPath(c, 34, 336, 188, 36, 18);
-    c.fillStyle = "rgba(56, 189, 248, 0.14)";
+    c.fillStyle = "rgba(15, 119, 255, 0.16)";
     c.fill();
-    c.strokeStyle = "rgba(56, 189, 248, 0.36)";
+    c.strokeStyle = "rgba(77, 154, 255, 0.45)";
     c.lineWidth = 1.2;
     c.stroke();
 
-    c.fillStyle = "#7DD3FC";
+    c.fillStyle = "#93C5FD";
     c.font = "600 12.5px 'Be Vietnam Pro', sans-serif";
     c.fillText("Giữ để chép sang ĐT", LOGICAL_W / 2, 354.5);
   }
@@ -509,11 +525,10 @@
       var cx = cols[col];
       var cy = rows[row];
 
-      // Subtle AMOLED tile ring
       roundRectPath(c, cx - 44, cy - 42, 88, 86, 20);
-      c.fillStyle = idx === 0 ? "rgba(37, 99, 235, 0.22)" : "rgba(30, 41, 59, 0.56)";
+      c.fillStyle = idx === 0 ? "rgba(15, 119, 255, 0.22)" : "rgba(30, 41, 59, 0.56)";
       c.fill();
-      c.strokeStyle = idx === 0 ? "rgba(56, 189, 248, 0.5)" : "rgba(148, 163, 184, 0.18)";
+      c.strokeStyle = idx === 0 ? "rgba(77, 154, 255, 0.55)" : "rgba(148, 163, 184, 0.2)";
       c.lineWidth = 1.2;
       c.stroke();
 
@@ -537,7 +552,6 @@
 
   function render(force) {
     var now = performance.now();
-    // Cap screen redraw to ~24fps to stay lightweight on GPU texture uploads
     if (!force && !state.dirty && now - state.lastDrawMs < 42) {
       return false;
     }

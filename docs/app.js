@@ -1,5 +1,5 @@
 (function () {
-  var API_URL = "https://api.github.com/repos/trungdzid3/fit3-map-releases/releases/latest";
+  var API_URL = "https://api.github.com/repos/trungdzid3/fit3hub/releases/latest";
 
   function formatDateVi(iso) {
     if (!iso) return "";
