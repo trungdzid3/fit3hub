@@ -1,5 +1,7 @@
 (function () {
   var API_URL = "https://api.github.com/repos/trungdzid3/fit3hub/releases/latest";
+  var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  var MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
   function formatDateVi(iso) {
     if (!iso) return "";
@@ -8,6 +10,38 @@
     var day = String(d.getDate()).padStart(2, "0");
     var month = String(d.getMonth() + 1).padStart(2, "0");
     return day + "/" + month + "/" + d.getFullYear();
+  }
+
+  function getActiveTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function syncThemeButton(theme) {
+    var label = document.querySelector("[data-theme-label]");
+    var icon = document.querySelector("[data-theme-icon]");
+    var btn = document.querySelector("[data-theme-toggle]");
+    var isDark = theme === "dark";
+    if (label) label.textContent = isDark ? "Sáng" : "Tối";
+    if (icon) icon.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    if (btn) {
+      btn.setAttribute("aria-label", isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+  }
+
+  function initThemeToggle() {
+    var btn = document.querySelector("[data-theme-toggle]");
+    syncThemeButton(getActiveTheme());
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var next = getActiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("fit3-theme", next); } catch (e) {}
+      syncThemeButton(next);
+      if (window.Fit3ThreeScene && typeof window.Fit3ThreeScene.setTheme === "function") {
+        window.Fit3ThreeScene.setTheme(next);
+      }
+    });
   }
 
   function initModeButtons() {
@@ -28,6 +62,7 @@
     }
   }
 
+  initThemeToggle();
   initModeButtons();
 
   fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })

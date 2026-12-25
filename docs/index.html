@@ -10,6 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("fit3-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -34,6 +44,12 @@
           <a class="nav-link" href="#tinh-nang">Tính năng</a>
           <a class="nav-link" href="#ung-dung">Kho ứng dụng</a>
           <a class="nav-link" href="#cai-dat">Cài đặt</a>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện sáng tối">
+            <svg class="theme-icon" data-theme-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span data-theme-label>Tối</span>
+          </button>
           <a class="btn-nav" href="https://github.com/trungdzid3/fit3hub/releases/latest" data-apk-download>Tải APK</a>
         </div>
       </nav>
