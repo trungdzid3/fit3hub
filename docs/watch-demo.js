@@ -11,6 +11,7 @@
 
   var state = {
     mode: "map",
+    lang: document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi",
     dirty: true,
     startTime: performance.now(),
     lastDrawMs: 0,
@@ -18,12 +19,12 @@
   };
 
   var ICON_LIST = [
-    { key: "map", label: "Bản đồ", src: "assets/icons/ic_app_map.png" },
-    { key: "chat", label: "Tin nhắn", draw: "chat" },
-    { key: "totp", label: "2FA", src: "assets/icons/ic_app_totp.png" },
-    { key: "gold", label: "Giá vàng", draw: "gold" },
-    { key: "smarthome", label: "Nhà TM", src: "assets/icons/ic_app_smarthome.png" },
-    { key: "amlich", label: "Lịch âm", src: "assets/icons/ic_app_amlich.png" }
+    { key: "map", labelVi: "Bản đồ", labelEn: "Map", src: "assets/icons/ic_app_map.png" },
+    { key: "chat", labelVi: "Tin nhắn", labelEn: "Messages", draw: "chat" },
+    { key: "totp", labelVi: "2FA", labelEn: "2FA", src: "assets/icons/ic_app_totp.png" },
+    { key: "gold", labelVi: "Giá vàng", labelEn: "Gold", draw: "gold" },
+    { key: "smarthome", labelVi: "Nhà TM", labelEn: "Smart", src: "assets/icons/ic_app_smarthome.png" },
+    { key: "amlich", labelVi: "Lịch âm", labelEn: "Lunar", src: "assets/icons/ic_app_amlich.png" }
   ];
 
   ICON_LIST.forEach(function (item) {
@@ -299,6 +300,7 @@
     c.textBaseline = "middle";
     c.fillText("↓40 180m", 45, 162);
 
+    var isEn = state.lang === "en";
     // 3. ETA pill (y = 224..250)
     roundRectPath(c, 50, 224, 156, 26, 13);
     c.fillStyle = "rgba(16, 19, 24, 0.76)";
@@ -308,7 +310,7 @@
     c.stroke();
     c.fillStyle = "#FFFFFF";
     c.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("4,2 km  9 phút", 128, 237.5);
+    c.fillText(isEn ? "4.2 km  9 min" : "4,2 km  9 phút", 128, 237.5);
 
     // WazeMod alert pill (y = 256..284)
     roundRectPath(c, 36, 256, 184, 28, 13);
@@ -319,7 +321,7 @@
     c.stroke();
     c.fillStyle = "#FFD54F";
     c.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Cam tốc độ 300m", 128, 270.5);
+    c.fillText(isEn ? "Speed cam 300m" : "Cam tốc độ 300m", 128, 270.5);
 
     // 4. Bottom translucent dark-gray turn panel (y = 290..402)
     topRoundRectPath(c, 0, 290, LOGICAL_W, 112, 22);
@@ -340,7 +342,7 @@
     c.fillStyle = "rgba(255,255,255,0.96)";
     c.font = "700 17px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
-    c.fillText("Nguyễn Huệ", LOGICAL_W / 2, 378);
+    c.fillText(isEn ? "Nguyen Hue St" : "Nguyễn Huệ", LOGICAL_W / 2, 378);
   }
 
   function drawSpeedCamTriangle(c, cx, cy) {
@@ -417,13 +419,14 @@
     c.font = "600 15px 'Be Vietnam Pro', sans-serif";
     c.fillText("km/h", rightCx, 128);
 
+    var isEn = state.lang === "en";
     drawSpeedCamTriangle(c, leftCx, 198);
     c.fillStyle = "#FFFFFF";
     c.font = "700 32px 'Be Vietnam Pro', sans-serif";
     c.fillText("300m", rightCx, 188);
     c.fillStyle = "#FACC15";
     c.font = "600 14px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Cam tốc độ", rightCx, 218);
+    c.fillText(isEn ? "Speed cam" : "Cam tốc độ", rightCx, 218);
 
     drawTrafficLightBox(c, leftCx, 290, elapsed);
     c.fillStyle = "#FFFFFF";
@@ -431,7 +434,7 @@
     c.fillText("150m", rightCx, 282);
     c.fillStyle = "#F87171";
     c.font = "600 14px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Đèn đỏ", rightCx, 312);
+    c.fillText(isEn ? "Red light" : "Đèn đỏ", rightCx, 312);
 
     c.strokeStyle = "rgba(255,255,255,0.2)";
     c.lineWidth = 1.2;
@@ -442,7 +445,7 @@
 
     c.fillStyle = "#F3F4F6";
     c.font = "700 18px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Tân Hòa Đông", LOGICAL_W / 2, 372);
+    c.fillText(isEn ? "Main Ave" : "Tân Hòa Đông", LOGICAL_W / 2, 372);
   }
 
   function formatPseudoTotp(periodIndex) {
@@ -504,7 +507,7 @@
 
     c.fillStyle = "#93C5FD";
     c.font = "600 12.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Giữ để chép sang ĐT", LOGICAL_W / 2, 354.5);
+    c.fillText(state.lang === "en" ? "Hold to copy to phone" : "Giữ để chép sang ĐT", LOGICAL_W / 2, 354.5);
   }
 
   function drawChatMode(c, elapsed) {
@@ -512,29 +515,35 @@
     c.fillStyle = "#000000";
     c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
+    var isEn = state.lang === "en";
     c.fillStyle = "#FFFFFF";
     c.font = "700 19px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "left";
     c.textBaseline = "middle";
-    c.fillText("Tin nhắn", 14, 26);
+    c.fillText(isEn ? "Messages" : "Tin nhắn", 14, 26);
 
     // Pulse live BLE dot
     var pulse = 0.55 + 0.45 * Math.sin(elapsed * 3.0);
     c.fillStyle = "rgba(14, 165, 233, " + pulse.toFixed(2) + ")";
     c.beginPath();
-    c.arc(106, 26, 4.5, 0, Math.PI * 2);
+    c.arc(isEn ? 116 : 106, 26, 4.5, 0, Math.PI * 2);
     c.fill();
 
-    // Blue "Tải" pill button
+    // Blue "Tải" / "Sync" pill button
     roundRectPath(c, 190, 10, 56, 30, 15);
     c.fillStyle = "#1B75E8";
     c.fill();
     c.fillStyle = "#FFFFFF";
     c.font = "600 13px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
-    c.fillText("Tải", 218, 25.5);
+    c.fillText(isEn ? "Sync" : "Tải", 218, 25.5);
 
-    var threads = [
+    var threads = isEn ? [
+      { bar: "#0068FF", name: "Alex · Zalo", msg: "Dinner tonight?", time: "Now" },
+      { bar: "#8B5CF6", name: "Sam · Mess", msg: "I'm at the gate", time: "2m" },
+      { bar: "#0EA5E9", name: "Dev Team · Tele", msg: "v4.0 is live!", time: "9m" },
+      { bar: "#22C55E", name: "Bank · SMS", msg: "+$150.00 received...", time: "25m" }
+    ] : [
       { bar: "#0068FF", name: "Minh Anh · Zalo", msg: "Tối nay đi ăn nhé?", time: "Vừa xong" },
       { bar: "#8B5CF6", name: "Hoàng Nam · Mess", msg: "Ok tôi tới cổng rồi", time: "2p" },
       { bar: "#0EA5E9", name: "Team Dev · Tele", msg: "Đã lên bản v4.0!", time: "9p" },
@@ -573,13 +582,13 @@
     c.fillStyle = "#F1F5F9";
     c.font = "600 13.5px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
-    c.fillText("Nhanh", 67, 367.5);
+    c.fillText(isEn ? "Quick" : "Nhanh", 67, 367.5);
 
     roundRectPath(c, 132, 346, 114, 42, 21);
     c.fillStyle = "#1B75E8";
     c.fill();
     c.fillStyle = "#FFFFFF";
-    c.fillText("Gõ (Telex)", 189, 367.5);
+    c.fillText(isEn ? "Type (Pro)" : "Gõ (Telex)", 189, 367.5);
   }
 
   function drawBadgeIcon(c, kind, cx, cy) {
@@ -625,11 +634,12 @@
     c.fillStyle = "#000000";
     c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
+    var isEn = state.lang === "en";
     c.fillStyle = "#F8FAFC";
     c.font = "700 15px 'Be Vietnam Pro', sans-serif";
     c.textAlign = "center";
     c.textBaseline = "middle";
-    c.fillText("Ứng dụng (" + getClockString() + ")", LOGICAL_W / 2, 26);
+    c.fillText((isEn ? "Apps (" : "Ứng dụng (") + getClockString() + ")", LOGICAL_W / 2, 26);
 
     var cols = [68, 188];
     var rows = [92, 198, 304];
@@ -663,7 +673,7 @@
       c.font = "600 12px 'Be Vietnam Pro', sans-serif";
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillText(item.label, cx, cy + 29);
+      c.fillText(isEn ? item.labelEn : item.labelVi, cx, cy + 29);
     });
   }
 
@@ -707,6 +717,14 @@
         mode = "map";
       }
       state.mode = mode;
+      state.dirty = true;
+      render(true);
+    },
+    getLang: function () {
+      return state.lang;
+    },
+    setLang: function (lang) {
+      state.lang = lang === "en" ? "en" : "vi";
       state.dirty = true;
       render(true);
     },

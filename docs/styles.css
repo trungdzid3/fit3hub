@@ -126,7 +126,8 @@ button {
   color: var(--text-primary);
 }
 
-/* Theme toggle button */
+/* Theme & language toggle buttons */
+.lang-toggle,
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -145,11 +146,20 @@ button {
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
+.lang-toggle {
+  min-width: 44px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.lang-toggle:hover,
 .theme-toggle:hover {
   background-color: var(--surface-subtle);
   border-color: var(--accent);
 }
 
+.lang-toggle:active,
 .theme-toggle:active {
   transform: scale(0.98);
 }
@@ -235,6 +245,7 @@ button:disabled,
 .btn-secondary:disabled,
 .mode-btn:disabled,
 .swatch-btn:disabled,
+.lang-toggle:disabled,
 .theme-toggle:disabled {
   opacity: 0.48;
   cursor: not-allowed;
@@ -890,7 +901,17 @@ button:disabled,
   }
 
   .nav-links {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .lang-toggle,
+  .theme-toggle {
+    padding: 0 10px;
+  }
+
+  .btn-nav {
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   .mode-btn {
@@ -927,6 +948,7 @@ button:disabled,
   .footer-link,
   .mode-btn,
   .swatch-btn,
+  .lang-toggle,
   .theme-toggle,
   .surface-card {
     transition: none;
