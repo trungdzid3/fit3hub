@@ -176,6 +176,7 @@
       var links = document.querySelectorAll("[data-apk-download]");
       for (var i = 0; i < links.length; i++) {
         links[i].setAttribute("href", apk.browser_download_url);
+        links[i].setAttribute("download", apk.name);
       }
 
       var tagEl = document.querySelector("[data-release-tag]");
@@ -194,6 +195,6 @@
       }
     })
     .catch(function () {
-      /* Keep static fallback links to GitHub Releases latest page */
+      /* Keep static fallback links to direct releases/latest/download/Fit3-Map.apk URL */
     });
 })();
