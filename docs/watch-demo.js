@@ -19,14 +19,15 @@
 
   var ICON_LIST = [
     { key: "map", label: "Bản đồ", src: "assets/icons/ic_app_map.png" },
+    { key: "chat", label: "Tin nhắn", draw: "chat" },
     { key: "totp", label: "2FA", src: "assets/icons/ic_app_totp.png" },
-    { key: "notes", label: "Ghi chú", src: "assets/icons/ic_app_notes.png" },
-    { key: "amlich", label: "Lịch âm", src: "assets/icons/ic_app_amlich.png" },
-    { key: "qr", label: "Ví QR", src: "assets/icons/ic_app_qr.png" },
-    { key: "flappy", label: "Flappy", src: "assets/icons/ic_app_flappy.png" }
+    { key: "gold", label: "Giá vàng", draw: "gold" },
+    { key: "smarthome", label: "Nhà TM", src: "assets/icons/ic_app_smarthome.png" },
+    { key: "amlich", label: "Lịch âm", src: "assets/icons/ic_app_amlich.png" }
   ];
 
   ICON_LIST.forEach(function (item) {
+    if (!item.src) return;
     var img = new Image();
     img.onload = function () {
       state.icons[item.key] = img;
@@ -468,7 +469,7 @@
 
     c.fillStyle = "#94A3B8";
     c.font = "500 13.5px 'Be Vietnam Pro', sans-serif";
-    c.fillText("Google fit3hub", LOGICAL_W / 2, 66);
+    c.fillText("Google • Fit3 Hub", LOGICAL_W / 2, 66);
 
     c.fillStyle = "#FFFFFF";
     c.font = "700 42px 'Be Vietnam Pro', sans-serif";
@@ -506,6 +507,120 @@
     c.fillText("Giữ để chép sang ĐT", LOGICAL_W / 2, 354.5);
   }
 
+  function drawChatMode(c, elapsed) {
+    // One UI Watch Messages Inbox ported from watch/chat.c
+    c.fillStyle = "#000000";
+    c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+    c.fillStyle = "#FFFFFF";
+    c.font = "700 19px 'Be Vietnam Pro', sans-serif";
+    c.textAlign = "left";
+    c.textBaseline = "middle";
+    c.fillText("Tin nhắn", 14, 26);
+
+    // Pulse live BLE dot
+    var pulse = 0.55 + 0.45 * Math.sin(elapsed * 3.0);
+    c.fillStyle = "rgba(14, 165, 233, " + pulse.toFixed(2) + ")";
+    c.beginPath();
+    c.arc(106, 26, 4.5, 0, Math.PI * 2);
+    c.fill();
+
+    // Blue "Tải" pill button
+    roundRectPath(c, 190, 10, 56, 30, 15);
+    c.fillStyle = "#1B75E8";
+    c.fill();
+    c.fillStyle = "#FFFFFF";
+    c.font = "600 13px 'Be Vietnam Pro', sans-serif";
+    c.textAlign = "center";
+    c.fillText("Tải", 218, 25.5);
+
+    var threads = [
+      { bar: "#0068FF", name: "Minh Anh · Zalo", msg: "Tối nay đi ăn nhé?", time: "Vừa xong" },
+      { bar: "#8B5CF6", name: "Hoàng Nam · Mess", msg: "Ok tôi tới cổng rồi", time: "2p" },
+      { bar: "#0EA5E9", name: "Team Dev · Tele", msg: "Đã lên bản v4.0!", time: "9p" },
+      { bar: "#22C55E", name: "MBBank · SMS", msg: "GD +150,000 VND...", time: "25p" }
+    ];
+
+    threads.forEach(function (th, idx) {
+      var y = 52 + idx * 72;
+      roundRectPath(c, 10, y, 236, 62, 18);
+      c.fillStyle = "#1E222A";
+      c.fill();
+
+      roundRectPath(c, 20, y + 13, 5.5, 36, 3);
+      c.fillStyle = th.bar;
+      c.fill();
+
+      c.textAlign = "left";
+      c.fillStyle = "#F8FAFC";
+      c.font = "700 13.5px 'Be Vietnam Pro', sans-serif";
+      c.fillText(th.name, 34, y + 22);
+
+      c.fillStyle = "#94A3B8";
+      c.font = "500 12.5px 'Be Vietnam Pro', sans-serif";
+      c.fillText(th.msg, 34, y + 43);
+
+      c.textAlign = "right";
+      c.fillStyle = "#64748B";
+      c.font = "500 10.5px 'Be Vietnam Pro', sans-serif";
+      c.fillText(th.time, 234, y + 22);
+    });
+
+    // Bottom quick action bar (Nhanh / Gõ Pro)
+    roundRectPath(c, 10, 346, 114, 42, 21);
+    c.fillStyle = "#1E222A";
+    c.fill();
+    c.fillStyle = "#F1F5F9";
+    c.font = "600 13.5px 'Be Vietnam Pro', sans-serif";
+    c.textAlign = "center";
+    c.fillText("Nhanh", 67, 367.5);
+
+    roundRectPath(c, 132, 346, 114, 42, 21);
+    c.fillStyle = "#1B75E8";
+    c.fill();
+    c.fillStyle = "#FFFFFF";
+    c.fillText("Gõ (Telex)", 189, 367.5);
+  }
+
+  function drawBadgeIcon(c, kind, cx, cy) {
+    if (kind === "chat") {
+      var g1 = c.createLinearGradient(cx - 22, cy - 22, cx + 22, cy + 22);
+      g1.addColorStop(0, "#0072FF");
+      g1.addColorStop(1, "#00C6FF");
+      c.fillStyle = g1;
+      c.beginPath();
+      c.arc(cx, cy, 22, 0, Math.PI * 2);
+      c.fill();
+      roundRectPath(c, cx - 12, cy - 9, 24, 16, 6);
+      c.fillStyle = "#FFFFFF";
+      c.fill();
+      c.beginPath();
+      c.moveTo(cx - 6, cy + 6);
+      c.lineTo(cx - 10, cy + 12);
+      c.lineTo(cx + 1, cy + 7);
+      c.closePath();
+      c.fill();
+      return;
+    }
+    var g2 = c.createLinearGradient(cx - 22, cy - 22, cx + 22, cy + 22);
+    g2.addColorStop(0, "#D97706");
+    g2.addColorStop(1, "#FACC15");
+    c.fillStyle = g2;
+    c.beginPath();
+    c.arc(cx, cy, 22, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = "#FFFFFF";
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.arc(cx, cy, 11, 0, Math.PI * 2);
+    c.stroke();
+    c.fillStyle = "#FFFFFF";
+    c.font = "700 13px 'Be Vietnam Pro', sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText("₫", cx, cy + 0.5);
+  }
+
   function drawAppsMode(c) {
     c.fillStyle = "#000000";
     c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
@@ -533,7 +648,9 @@
       c.stroke();
 
       var img = state.icons[item.key];
-      if (img && img.complete) {
+      if (item.draw) {
+        drawBadgeIcon(c, item.draw, cx, cy - 7);
+      } else if (img && img.complete) {
         c.drawImage(img, cx - 23, cy - 30, 46, 46);
       } else {
         c.fillStyle = "#334155";
@@ -564,6 +681,8 @@
 
     if (state.mode === "hud") {
       drawFreeDriveMode(ctx, elapsed);
+    } else if (state.mode === "chat") {
+      drawChatMode(ctx, elapsed);
     } else if (state.mode === "totp") {
       drawTotpMode(ctx);
     } else if (state.mode === "apps") {
@@ -584,7 +703,7 @@
       return state.mode;
     },
     setMode: function (mode) {
-      if (mode !== "map" && mode !== "hud" && mode !== "totp" && mode !== "apps") {
+      if (mode !== "map" && mode !== "hud" && mode !== "chat" && mode !== "totp" && mode !== "apps") {
         mode = "map";
       }
       state.mode = mode;

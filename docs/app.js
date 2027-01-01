@@ -58,8 +58,13 @@
         if (window.Fit3WatchDemo && typeof window.Fit3WatchDemo.setMode === "function") {
           window.Fit3WatchDemo.setMode(mode);
         }
-        if (window.Fit3ThreeScene && typeof window.Fit3ThreeScene.pulseFlip === "function") {
-          window.Fit3ThreeScene.pulseFlip();
+        if (window.Fit3ThreeScene) {
+          if (typeof window.Fit3ThreeScene.setMode === "function") {
+            window.Fit3ThreeScene.setMode(mode);
+          }
+          if (typeof window.Fit3ThreeScene.pulseFlip === "function") {
+            window.Fit3ThreeScene.pulseFlip();
+          }
         }
       });
     }
@@ -80,6 +85,49 @@
           window.Fit3ThreeScene.setFinish(finish);
         }
       });
+    }
+  }
+
+  /* ThreeUI 3D Micro-Tilt & Cursor Specular Spotlight for desktop fine-pointer devices */
+  function initCardTilt() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduce || !fine) return;
+
+    var cards = document.querySelectorAll(".surface-card");
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var raf = null;
+        var nx = 0;
+        var ny = 0;
+
+        function apply() {
+          raf = null;
+          var rx = (-ny * 3.5).toFixed(2);
+          var ry = (nx * 3.5).toFixed(2);
+          card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-2px)";
+        }
+
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = ((e.clientX - r.left) / r.width) * 100;
+          var py = ((e.clientY - r.top) / r.height) * 100;
+          card.style.setProperty("--mx", px.toFixed(1) + "%");
+          card.style.setProperty("--my", py.toFixed(1) + "%");
+          nx = (px / 100 - 0.5) * 2;
+          ny = (py / 100 - 0.5) * 2;
+          if (!raf) raf = requestAnimationFrame(apply);
+        });
+
+        card.addEventListener("pointerleave", function () {
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+          card.style.transform = "";
+        });
+      })(cards[i]);
     }
   }
 
@@ -110,6 +158,7 @@
   initThemeToggle();
   initModeButtons();
   initFinishSwatches();
+  initCardTilt();
   initScrollReveal();
 
   fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })

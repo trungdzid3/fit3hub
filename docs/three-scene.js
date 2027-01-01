@@ -1,11 +1,23 @@
-/* Studio-Grade Three.js + ThreeUI 3D Galaxy Fit 3 with GLSL Silk Caustics & 3 Hardware Finishes */
+/* Studio-Grade Three.js + ThreeUI 3D Galaxy Fit 3
+ * Upgrades: 6-panel PMREM lightbox HDRI, 2.5D Fresnel specular sweep glass,
+ * dynamic AMOLED bounce light, mode-reactive GLSL silk backdrop, dual orbital rings
+ * with orbiting energy node, soft-bokeh GPU shader particles, inertial 360° drag + dblclick reset.
+ */
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var FINISHES = {
-    silver: { body: 0xe9edf3, strap: 0xf2f4f8, keeper: 0xe6eaf2, metalness: 0.82, roughness: 0.22 },
-    graphite: { body: 0x2e3440, strap: 0x1e2430, keeper: 0x161b24, metalness: 0.78, roughness: 0.28 },
-    rose: { body: 0xe8c7be, strap: 0xf5dfd9, keeper: 0xebd0c9, metalness: 0.76, roughness: 0.24 }
+    silver: { body: 0xe9edf3, strap: 0xf2f4f8, keeper: 0xe6eaf2, metalness: 0.86, roughness: 0.2 },
+    graphite: { body: 0x2c3340, strap: 0x1d2330, keeper: 0x151a23, metalness: 0.82, roughness: 0.26 },
+    rose: { body: 0xe8c7be, strap: 0xf5dfd9, keeper: 0xebd0c9, metalness: 0.78, roughness: 0.23 }
+  };
+
+  var MODE_ACCENTS = {
+    map: 0x3b82f6,
+    hud: 0xf59e0b,
+    chat: 0x0ea5e9,
+    totp: 0x10b981,
+    apps: 0x6366f1
   };
 
   function currentDocTheme() {
@@ -33,19 +45,20 @@
     c.width = 256;
     c.height = 256;
     var ctx = c.getContext("2d");
-    var g = ctx.createRadialGradient(128, 128, 14, 128, 128, 120);
+    var g = ctx.createRadialGradient(128, 128, 12, 128, 128, 122);
     g.addColorStop(0, "rgba(2, 6, 23, " + alphaCenter + ")");
-    g.addColorStop(0.55, "rgba(2, 6, 23, " + (alphaCenter * 0.35).toFixed(3) + ")");
+    g.addColorStop(0.5, "rgba(2, 6, 23, " + (alphaCenter * 0.36).toFixed(3) + ")");
     g.addColorStop(1, "rgba(2, 6, 23, 0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
     return new THREE.CanvasTexture(c);
   }
 
+  /* 6-panel studio lightbox HDRI for crisp chamfered aluminum specular reflections */
   function buildProceduralEnvTexture(pmrem, theme) {
     var envScene = new THREE.Scene();
     var isDark = theme === "dark";
-    envScene.background = new THREE.Color(isDark ? 0x0b1120 : 0xeef2f7);
+    envScene.background = new THREE.Color(isDark ? 0x060b14 : 0xeef3f9);
 
     function addPanel(w, h, color, x, y, z, rx, ry, intensity) {
       var geo = new THREE.PlaneGeometry(w, h);
@@ -60,18 +73,22 @@
     }
 
     if (isDark) {
-      addPanel(14, 6, 0xffffff, 0, 8, 4, Math.PI / 2.2, 0, 2.2);
-      addPanel(6, 12, 0x06b6d4, -8, 1, 2, 0, Math.PI / 2.1, 2.4);
-      addPanel(6, 12, 0x2563eb, 8, -1, 1, 0, -Math.PI / 2.1, 2.0);
-      addPanel(10, 4, 0xe2e8f0, 0, -7, 5, -Math.PI / 2.5, 0, 1.1);
+      addPanel(16, 6, 0xffffff, 0, 9, 4, Math.PI / 2.2, 0, 2.7);
+      addPanel(5, 14, 0x22d3ee, -9, 1, 2.5, 0, Math.PI / 2.1, 3.0);
+      addPanel(5, 14, 0x3b82f6, 9, -0.5, 1.5, 0, -Math.PI / 2.1, 2.6);
+      addPanel(12, 2.5, 0xe0f2fe, 0, 2.5, -9, 0, 0, 2.2);
+      addPanel(12, 4, 0x94a3b8, 0, -8, 4.5, -Math.PI / 2.4, 0, 1.15);
+      addPanel(4, 10, 0x818cf8, 5, 5, -6, 0.3, -2.5, 1.8);
     } else {
-      addPanel(16, 8, 0xffffff, 0, 9, 4, Math.PI / 2.2, 0, 2.6);
-      addPanel(8, 12, 0xfff8eb, -9, 2, 4, 0, Math.PI / 2.3, 2.1);
-      addPanel(8, 12, 0xe0f2fe, 9, 1, 3, 0, -Math.PI / 2.3, 2.0);
-      addPanel(12, 5, 0xf8fafc, 0, -7, 6, -Math.PI / 2.4, 0, 1.5);
+      addPanel(18, 8, 0xffffff, 0, 9.5, 4, Math.PI / 2.2, 0, 2.9);
+      addPanel(8, 13, 0xfff8eb, -9.5, 2, 4, 0, Math.PI / 2.3, 2.25);
+      addPanel(8, 13, 0xdbeafe, 9.5, 1, 3, 0, -Math.PI / 2.3, 2.2);
+      addPanel(14, 3, 0xffffff, 0, 3, -9, 0, 0, 2.1);
+      addPanel(14, 5, 0xf1f5f9, 0, -8, 5.5, -Math.PI / 2.4, 0, 1.55);
+      addPanel(5, 10, 0xe0f2fe, -6, 6, -6, 0.25, 2.4, 1.6);
     }
 
-    var rt = pmrem.fromScene(envScene, 0.04);
+    var rt = pmrem.fromScene(envScene, 0.035);
     envScene.traverse(function (obj) {
       if (obj.geometry) obj.geometry.dispose();
       if (obj.material) obj.material.dispose();
@@ -79,14 +96,15 @@
     return rt;
   }
 
-  /* GLSL Silk Caustic Backdrop Shader */
+  /* GLSL Volumetric Silk + Caustic Backdrop Shader (reacts to mode, theme, mouse & time) */
   function createCausticBackdrop() {
     var uniforms = {
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uColorA: { value: new THREE.Color(0xbfdbfe) },
       uColorB: { value: new THREE.Color(0xe0f2fe) },
-      uAlpha: { value: 0.42 }
+      uAccent: { value: new THREE.Color(MODE_ACCENTS.map) },
+      uAlpha: { value: 0.44 }
     };
 
     var vert = [
@@ -102,17 +120,20 @@
       "uniform vec2 uMouse;",
       "uniform vec3 uColorA;",
       "uniform vec3 uColorB;",
+      "uniform vec3 uAccent;",
       "uniform float uAlpha;",
       "varying vec2 vUv;",
       "void main() {",
-      "  vec2 p = vUv - 0.5 - uMouse * 0.06;",
-      "  float r = length(p * vec2(1.0, 0.9));",
-      "  float w1 = sin(p.x * 5.2 + uTime * 0.45 + cos(p.y * 4.4 - uTime * 0.32));",
-      "  float w2 = cos(p.y * 6.0 - uTime * 0.38 + sin(p.x * 3.8 + uTime * 0.25));",
-      "  float silk = clamp(0.5 + 0.32 * w1 + 0.22 * w2, 0.0, 1.0);",
-      "  vec3 col = mix(uColorA, uColorB, silk);",
-      "  float vignette = smoothstep(0.62, 0.08, r);",
-      "  float alpha = vignette * (0.35 + 0.65 * silk) * uAlpha;",
+      "  vec2 p = vUv - 0.5 - uMouse * 0.07;",
+      "  float r = length(p * vec2(1.0, 0.92));",
+      "  float w1 = sin(p.x * 5.2 + uTime * 0.42 + cos(p.y * 4.2 - uTime * 0.30));",
+      "  float w2 = cos(p.y * 6.4 - uTime * 0.34 + sin(p.x * 3.6 + uTime * 0.24));",
+      "  float ribbon = pow(clamp(0.5 + 0.5 * sin((p.x * 1.4 - p.y * 1.1) * 7.5 + uTime * 0.55 + w1 * 0.8), 0.0, 1.0), 3.0);",
+      "  float silk = clamp(0.5 + 0.3 * w1 + 0.2 * w2, 0.0, 1.0);",
+      "  vec3 baseCol = mix(uColorA, uColorB, silk);",
+      "  vec3 col = mix(baseCol, uAccent, ribbon * 0.42);",
+      "  float vignette = smoothstep(0.58, 0.06, r);",
+      "  float alpha = vignette * (0.28 + 0.56 * silk + 0.22 * ribbon) * uAlpha;",
       "  gl_FragColor = vec4(col, alpha);",
       "}"
     ].join("\n");
@@ -124,15 +145,141 @@
       transparent: true,
       depthWrite: false
     });
-    var mesh = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 8.5), mat);
-    mesh.position.set(0, 0.1, -2.8);
+    var mesh = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 8.8), mat);
+    mesh.position.set(0, 0.1, -2.9);
     return { mesh: mesh, uniforms: uniforms };
+  }
+
+  /* 2.5D Fresnel Edge + Specular Sweep Cover Glass (keeps AMOLED text razor-sharp) */
+  function createCoverGlassShader() {
+    var uniforms = {
+      uTilt: { value: new THREE.Vector2(0, 0) },
+      uTime: { value: 0 },
+      uAccent: { value: new THREE.Color(MODE_ACCENTS.map) },
+      uStrength: { value: 0.24 }
+    };
+
+    var vert = [
+      "varying vec2 vUv;",
+      "varying vec3 vNormalView;",
+      "varying vec3 vViewPos;",
+      "void main() {",
+      "  vUv = uv;",
+      "  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);",
+      "  vViewPos = -mvPos.xyz;",
+      "  vNormalView = normalize(normalMatrix * normal);",
+      "  gl_Position = projectionMatrix * mvPos;",
+      "}"
+    ].join("\n");
+
+    var frag = [
+      "uniform vec2 uTilt;",
+      "uniform float uTime;",
+      "uniform vec3 uAccent;",
+      "uniform float uStrength;",
+      "varying vec2 vUv;",
+      "varying vec3 vNormalView;",
+      "varying vec3 vViewPos;",
+      "void main() {",
+      "  vec3 N = normalize(vNormalView);",
+      "  vec3 V = normalize(vViewPos);",
+      "  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);",
+      "  vec2 edge = abs(vUv - 0.5) * 2.0;",
+      "  float rim = smoothstep(0.76, 1.0, max(edge.x, edge.y));",
+      "  float sweepPos = vUv.x * 0.72 + vUv.y * 0.45 - 0.58 - uTilt.x * 0.42 - uTilt.y * 0.28;",
+      "  float sweep = exp(-pow(sweepPos * 6.8, 2.0)) * 0.22;",
+      "  float soft = exp(-pow((sweepPos + 0.16) * 3.0, 2.0)) * 0.06;",
+      "  float alpha = clamp((sweep + soft + rim * 0.16 + fresnel * 0.28) * uStrength, 0.0, 0.34);",
+      "  vec3 col = mix(vec3(1.0), uAccent, rim * 0.38);",
+      "  gl_FragColor = vec4(col, alpha);",
+      "}"
+    ].join("\n");
+
+    var mat = new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: vert,
+      fragmentShader: frag,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    return { material: mat, uniforms: uniforms };
+  }
+
+  /* Custom circular bokeh GPU particle shader (smooth glowing circles instead of harsh squares) */
+  function createBokehParticles(count) {
+    var pos = new Float32Array(count * 3);
+    var sizes = new Float32Array(count);
+    var phases = new Float32Array(count);
+
+    for (var m = 0; m < count; m++) {
+      var ang = (m / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
+      var rad = 2.0 + Math.random() * 1.65;
+      pos[m * 3] = Math.cos(ang) * rad;
+      pos[m * 3 + 1] = (Math.random() - 0.5) * 4.5;
+      pos[m * 3 + 2] = -1.0 + (Math.random() - 0.5) * 2.5;
+      sizes[m] = 6.0 + Math.random() * 11.0;
+      phases[m] = Math.random() * Math.PI * 2;
+    }
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
+
+    var uniforms = {
+      uTime: { value: 0 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uColor: { value: new THREE.Color(MODE_ACCENTS.map) },
+      uOpacity: { value: 0.34 }
+    };
+
+    var vert = [
+      "attribute float aSize;",
+      "attribute float aPhase;",
+      "uniform float uTime;",
+      "uniform float uPixelRatio;",
+      "varying float vAlpha;",
+      "void main() {",
+      "  vec3 p = position;",
+      "  p.y += sin(uTime * 0.65 + aPhase) * 0.14;",
+      "  p.x += cos(uTime * 0.45 + aPhase) * 0.08;",
+      "  vec4 mvPos = modelViewMatrix * vec4(p, 1.0);",
+      "  gl_PointSize = aSize * uPixelRatio * (5.2 / max(1.0, -mvPos.z));",
+      "  vAlpha = 0.45 + 0.55 * sin(uTime * 1.15 + aPhase * 2.0);",
+      "  gl_Position = projectionMatrix * mvPos;",
+      "}"
+    ].join("\n");
+
+    var frag = [
+      "uniform vec3 uColor;",
+      "uniform float uOpacity;",
+      "varying float vAlpha;",
+      "void main() {",
+      "  float d = length(gl_PointCoord - vec2(0.5));",
+      "  if (d > 0.5) discard;",
+      "  float core = smoothstep(0.5, 0.05, d);",
+      "  float alpha = pow(core, 1.9) * vAlpha * uOpacity;",
+      "  gl_FragColor = vec4(uColor, alpha);",
+      "}"
+    ].join("\n");
+
+    var mat = new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: vert,
+      fragmentShader: frag,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+
+    return { points: new THREE.Points(geo, mat), uniforms: uniforms };
   }
 
   /* Continuous seamless curved silicone band extruded across width */
   function buildSeamlessStrap(dir, strapMat, keeperMat) {
     var group = new THREE.Group();
-    var pts = 22;
+    var pts = 24;
     var outer = [];
     var inner = [];
 
@@ -233,7 +380,7 @@
 
     var renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch (err) {
       mountFallbackWatch(stage);
       return;
@@ -241,7 +388,8 @@
 
     var width = stage.clientWidth || 440;
     var height = stage.clientHeight || 484;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -259,15 +407,15 @@
     pmrem.compileEquirectangularShader();
     var envRT = null;
 
-    // GLSL silk caustic backdrop behind watch
+    // 1. Mode-reactive GLSL volumetric silk backdrop
     var caustic = createCausticBackdrop();
     scene.add(caustic.mesh);
 
-    // Studio lighting
+    // 2. Studio lighting + dynamic AMOLED screen bounce light
     var hemi = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 1.15);
     scene.add(hemi);
 
-    var keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    var keyLight = new THREE.DirectionalLight(0xffffff, 1.18);
     keyLight.position.set(4.5, 6, 7);
     scene.add(keyLight);
 
@@ -275,60 +423,62 @@
     fillLight.position.set(-5, 2, 4);
     scene.add(fillLight);
 
-    var rimLight = new THREE.DirectionalLight(0xbae6fd, 0.85);
+    var rimLight = new THREE.DirectionalLight(0xbae6fd, 0.9);
     rimLight.position.set(0, 4, -6);
     scene.add(rimLight);
 
-    // Soft grounded shadow plane
+    var bounceLight = new THREE.PointLight(MODE_ACCENTS.map, 0.95, 7.5);
+    bounceLight.position.set(0, 0.1, 2.35);
+    scene.add(bounceLight);
+
+    // 3. Soft grounded shadow plane
     var shadowMat = new THREE.MeshBasicMaterial({
       map: createSoftShadowTexture(0.24),
       transparent: true,
       opacity: 0.9,
       depthWrite: false
     });
-    var shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 1.5), shadowMat);
+    var shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.55), shadowMat);
     shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.set(0, -2.58, -0.2);
+    shadowPlane.position.set(0, -2.6, -0.2);
     scene.add(shadowPlane);
 
-    // Delicate orbit halo ring
-    var haloMat = new THREE.MeshBasicMaterial({
-      color: 0x0b63d6,
+    // 4. Dual orbital telemetry rings + orbiting energy node
+    var haloMatA = new THREE.MeshBasicMaterial({
+      color: MODE_ACCENTS.map,
       transparent: true,
-      opacity: 0.2
+      opacity: 0.22
     });
-    var haloRing = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.011, 12, 96), haloMat);
-    haloRing.rotation.x = 1.12;
-    haloRing.rotation.y = 0.24;
-    haloRing.position.set(0, 0.05, -0.65);
-    scene.add(haloRing);
+    var haloRingA = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.011, 12, 112), haloMatA);
+    haloRingA.rotation.x = 1.12;
+    haloRingA.rotation.y = 0.24;
+    haloRingA.position.set(0, 0.05, -0.6);
+    scene.add(haloRingA);
 
-    // Ambient studio dust motes
-    var moteCount = 36;
-    var motePos = new Float32Array(moteCount * 3);
-    for (var m = 0; m < moteCount; m++) {
-      var ang = (m / moteCount) * Math.PI * 2;
-      var rad = 2.0 + Math.random() * 1.45;
-      motePos[m * 3] = Math.cos(ang) * rad;
-      motePos[m * 3 + 1] = (Math.random() - 0.5) * 4.4;
-      motePos[m * 3 + 2] = -0.8 + (Math.random() - 0.5) * 2.4;
-    }
-    var moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
-    var moteMat = new THREE.PointsMaterial({
-      color: 0x3b82f6,
-      size: 0.055,
+    var haloMatB = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
       transparent: true,
-      opacity: 0.28,
-      depthWrite: false
+      opacity: 0.14
     });
-    var motes = new THREE.Points(moteGeo, moteMat);
-    scene.add(motes);
+    var haloRingB = new THREE.Mesh(new THREE.TorusGeometry(2.72, 0.008, 10, 112), haloMatB);
+    haloRingB.rotation.x = 1.38;
+    haloRingB.rotation.y = -0.34;
+    haloRingB.position.set(0, 0.05, -0.82);
+    scene.add(haloRingB);
+
+    var orbNodeMat = new THREE.MeshBasicMaterial({ color: MODE_ACCENTS.map });
+    var orbNode = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 16), orbNodeMat);
+    orbNode.position.set(2.38, 0, 0);
+    haloRingA.add(orbNode);
+
+    // 5. Soft-bokeh GPU shader particle field (56 particles)
+    var bokeh = createBokehParticles(56);
+    scene.add(bokeh.points);
 
     var watchGroup = new THREE.Group();
     scene.add(watchGroup);
 
-    // 1. Chamfered aluminum body
+    // 6. Chamfered aluminum body (Galaxy Fit 3 exact silhouette)
     var bodyShape = createRoundedRectShape(1.92, 3.04, 0.36);
     var bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
       depth: 0.30,
@@ -344,11 +494,11 @@
       color: FINISHES.silver.body,
       metalness: FINISHES.silver.metalness,
       roughness: FINISHES.silver.roughness,
-      envMapIntensity: 1.25
+      envMapIntensity: 1.3
     });
     watchGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
 
-    // 2. Thin matte black inner bezel
+    // Thin matte black inner bezel
     var bezelShape = createRoundedRectShape(1.80, 2.86, 0.28);
     var bezelGeo = new THREE.ExtrudeGeometry(bezelShape, {
       depth: 0.04,
@@ -361,35 +511,27 @@
     bezelGeo.center();
     var bezelMesh = new THREE.Mesh(
       bezelGeo,
-      new THREE.MeshStandardMaterial({ color: 0x0e1117, metalness: 0.25, roughness: 0.22 })
+      new THREE.MeshStandardMaterial({ color: 0x0d1016, metalness: 0.28, roughness: 0.2 })
     );
     bezelMesh.position.z = 0.22;
     watchGroup.add(bezelMesh);
 
-    // 3. Flush right-side pill button + mic pinhole
+    // Flush right-side chamfered Home pill button (NO micHole — Fit 3 has no microphone)
     var btnShape = createRoundedRectShape(0.08, 0.50, 0.038);
     var btnGeo = new THREE.ExtrudeGeometry(btnShape, {
-      depth: 0.07,
+      depth: 0.075,
       bevelEnabled: true,
-      bevelThickness: 0.015,
-      bevelSize: 0.015,
-      bevelSegments: 4
+      bevelThickness: 0.018,
+      bevelSize: 0.018,
+      bevelSegments: 5
     });
     btnGeo.center();
     var btnMesh = new THREE.Mesh(btnGeo, bodyMat);
     btnMesh.rotation.y = Math.PI / 2;
-    btnMesh.position.set(1.01, 0.08, 0.0);
+    btnMesh.position.set(1.01, 0.06, 0.0);
     watchGroup.add(btnMesh);
 
-    var micHole = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.024, 0.024, 0.04, 16),
-      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.2, roughness: 0.8 })
-    );
-    micHole.rotation.z = Math.PI / 2;
-    micHole.position.set(1.015, -0.34, 0.0);
-    watchGroup.add(micHole);
-
-    // 4. Rear BioActive sensor dome + 4 optical lenses + 2 gold charging pins
+    // Rear BioActive sensor dome + 4 optical lenses + 2 gold charging pins + 2 quick-release band buttons
     var sensorDome = new THREE.Mesh(
       new THREE.CylinderGeometry(0.46, 0.50, 0.075, 40),
       new THREE.MeshStandardMaterial({ color: 0x161b24, metalness: 0.45, roughness: 0.28 })
@@ -416,7 +558,16 @@
       watchGroup.add(pin);
     }
 
-    // 5. Seamless curved silicone straps (color-animated across finishes)
+    var qrBtnMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.65, roughness: 0.35 });
+    var qrGeo = new THREE.BoxGeometry(0.36, 0.11, 0.04);
+    var qrTop = new THREE.Mesh(qrGeo, qrBtnMat);
+    qrTop.position.set(0, 1.32, -0.225);
+    watchGroup.add(qrTop);
+    var qrBot = new THREE.Mesh(qrGeo, qrBtnMat);
+    qrBot.position.set(0, -1.32, -0.225);
+    watchGroup.add(qrBot);
+
+    // Seamless curved silicone straps
     var strapMat = new THREE.MeshStandardMaterial({
       color: FINISHES.silver.strap,
       metalness: 0.02,
@@ -430,7 +581,7 @@
     watchGroup.add(buildSeamlessStrap(1, strapMat, keeperMat));
     watchGroup.add(buildSeamlessStrap(-1, strapMat, keeperMat));
 
-    // 6. Live APK CanvasTexture screen
+    // Live APK CanvasTexture screen
     var screenTex = new THREE.CanvasTexture(demo.canvas);
     screenTex.minFilter = THREE.LinearFilter;
     screenTex.magFilter = THREE.LinearFilter;
@@ -458,27 +609,18 @@
     screenMesh.position.z = 0.262;
     watchGroup.add(screenMesh);
 
-    // 7. 2.5D clearcoat cover glass
-    var glassMesh = new THREE.Mesh(
-      new THREE.ShapeGeometry(screenShape, 28),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.055,
-        roughness: 0.07,
-        metalness: 0.0,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.09,
-        depthWrite: false
-      })
-    );
-    glassMesh.position.z = 0.273;
+    // 7. 2.5D Fresnel + Specular Sweep Cover Glass
+    var coverGlass = createCoverGlassShader();
+    var glassMesh = new THREE.Mesh(new THREE.ShapeGeometry(screenShape, 28), coverGlass.material);
+    glassMesh.geometry.setAttribute("uv", new THREE.BufferAttribute(uvArr.slice(), 2));
+    glassMesh.position.z = 0.274;
     watchGroup.add(glassMesh);
 
-    // Color lerp targets for smooth finish switching
+    // Smooth color lerp targets
     var targetBodyColor = new THREE.Color(FINISHES.silver.body);
     var targetStrapColor = new THREE.Color(FINISHES.silver.strap);
     var targetKeeperColor = new THREE.Color(FINISHES.silver.keeper);
+    var targetAccentColor = new THREE.Color(MODE_ACCENTS.map);
     var targetMetal = FINISHES.silver.metalness;
     var targetRough = FINISHES.silver.roughness;
 
@@ -491,6 +633,11 @@
       targetRough = preset.roughness;
     }
 
+    function setMode(mode) {
+      var hex = MODE_ACCENTS[mode] || MODE_ACCENTS.map;
+      targetAccentColor.setHex(hex);
+    }
+
     function applyTheme(theme) {
       var isDark = theme === "dark";
       if (envRT) {
@@ -501,74 +648,100 @@
       scene.environment = envRT.texture;
 
       if (isDark) {
-        renderer.toneMappingExposure = 1.12;
+        renderer.toneMappingExposure = 1.14;
         hemi.color.setHex(0xcbd5e1);
         hemi.groundColor.setHex(0x0f172a);
         hemi.intensity = 0.85;
-        keyLight.intensity = 1.2;
+        keyLight.intensity = 1.24;
         fillLight.color.setHex(0x38bdf8);
-        fillLight.intensity = 0.55;
+        fillLight.intensity = 0.56;
         rimLight.color.setHex(0x06b6d4);
-        rimLight.intensity = 1.15;
-        bodyMat.envMapIntensity = 1.45;
-        haloMat.color.setHex(0x38bdf8);
-        haloMat.opacity = 0.36;
-        moteMat.color.setHex(0x38bdf8);
-        moteMat.opacity = 0.42;
+        rimLight.intensity = 1.25;
+        bounceLight.intensity = 1.15;
+        bodyMat.envMapIntensity = 1.5;
+        haloMatA.opacity = 0.38;
+        haloMatB.opacity = 0.22;
+        bokeh.uniforms.uOpacity.value = 0.52;
+        coverGlass.uniforms.uStrength.value = 0.3;
         shadowMat.opacity = 0.5;
         caustic.uniforms.uColorA.value.setHex(0x0e7490);
         caustic.uniforms.uColorB.value.setHex(0x1d4ed8);
-        caustic.uniforms.uAlpha.value = 0.32;
+        caustic.uniforms.uAlpha.value = 0.36;
       } else {
         renderer.toneMappingExposure = 1.06;
         hemi.color.setHex(0xffffff);
         hemi.groundColor.setHex(0xe2e8f0);
         hemi.intensity = 1.25;
-        keyLight.intensity = 1.1;
+        keyLight.intensity = 1.12;
         fillLight.color.setHex(0xf1f5f9);
         fillLight.intensity = 0.72;
         rimLight.color.setHex(0xe0f2fe);
-        rimLight.intensity = 0.7;
-        bodyMat.envMapIntensity = 1.25;
-        haloMat.color.setHex(0x0b63d6);
-        haloMat.opacity = 0.18;
-        moteMat.color.setHex(0x0b63d6);
-        moteMat.opacity = 0.22;
-        shadowMat.opacity = 0.92;
+        rimLight.intensity = 0.75;
+        bounceLight.intensity = 0.65;
+        bodyMat.envMapIntensity = 1.28;
+        haloMatA.opacity = 0.2;
+        haloMatB.opacity = 0.12;
+        bokeh.uniforms.uOpacity.value = 0.28;
+        coverGlass.uniforms.uStrength.value = 0.22;
+        shadowMat.opacity = 0.9;
         caustic.uniforms.uColorA.value.setHex(0xbfdbfe);
         caustic.uniforms.uColorB.value.setHex(0xe0f2fe);
-        caustic.uniforms.uAlpha.value = 0.48;
+        caustic.uniforms.uAlpha.value = 0.46;
       }
     }
 
-    // Entrance glide + tactile flip impulse on screen mode switch
     var rot = {
       x: reduceMotion ? 0.05 : 0.18,
       y: reduceMotion ? -0.24 : -1.05,
       tx: 0.06,
       ty: -0.26
     };
+    var vel = { x: 0, y: 0 };
+    var freeAngle = false;
     var flipImpulse = 0;
     var scaleCur = reduceMotion ? 1.0 : 0.88;
     var drag = { active: false, lastX: 0, lastY: 0 };
     var hover = { x: 0, y: 0 };
+    var hintEl = document.querySelector("[data-stage-hint]");
+    var hintHidden = false;
+
+    function hideHint() {
+      if (hintHidden || !hintEl) return;
+      hintHidden = true;
+      hintEl.classList.add("is-hidden");
+    }
 
     function pulseFlip() {
       if (reduceMotion) return;
-      flipImpulse = 0.28;
+      flipImpulse = 0.3;
+    }
+
+    function resetView() {
+      freeAngle = false;
+      vel.x = 0;
+      vel.y = 0;
+      rot.tx = 0.06;
+      rot.ty = -0.26;
+      flipImpulse = 0;
     }
 
     applyTheme(currentDocTheme());
     window.Fit3ThreeScene = {
       setTheme: applyTheme,
       setFinish: setFinish,
-      pulseFlip: pulseFlip
+      setMode: setMode,
+      pulseFlip: pulseFlip,
+      resetView: resetView
     };
 
     stage.addEventListener("pointerdown", function (e) {
       drag.active = true;
+      freeAngle = true;
+      vel.x = 0;
+      vel.y = 0;
       drag.lastX = e.clientX;
       drag.lastY = e.clientY;
+      hideHint();
       if (stage.setPointerCapture) {
         try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       }
@@ -583,8 +756,12 @@
       var dy = e.clientY - drag.lastY;
       drag.lastX = e.clientX;
       drag.lastY = e.clientY;
-      rot.ty += dx * 0.011;
-      rot.tx = Math.max(-1.05, Math.min(1.05, rot.tx + dy * 0.01));
+      var dty = dx * 0.011;
+      var dtx = dy * 0.01;
+      vel.y = dty;
+      vel.x = dtx;
+      rot.ty += dty;
+      rot.tx = Math.max(-1.2, Math.min(1.2, rot.tx + dtx));
     });
 
     function endDrag() {
@@ -597,6 +774,7 @@
       hover.x = 0;
       hover.y = 0;
     });
+    stage.addEventListener("dblclick", resetView);
 
     window.addEventListener("resize", function () {
       var w = stage.clientWidth || 440;
@@ -606,49 +784,93 @@
       renderer.setSize(w, h);
     });
 
+    // Pause rendering when tab is hidden or stage is scrolled off-screen
+    var isVisible = true;
+    var isTabActive = !document.hidden;
+    var rafId = null;
+
+    if ("IntersectionObserver" in window) {
+      var visIo = new IntersectionObserver(function (entries) {
+        isVisible = entries[0] ? entries[0].isIntersecting : true;
+        if (isVisible && isTabActive && rafId === null) {
+          rafId = requestAnimationFrame(animate);
+        }
+      }, { threshold: 0.02 });
+      visIo.observe(stage);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      isTabActive = !document.hidden;
+      if (isVisible && isTabActive && rafId === null) {
+        rafId = requestAnimationFrame(animate);
+      }
+    });
+
     var clock = new THREE.Clock();
     function animate() {
-      requestAnimationFrame(animate);
+      if (!isVisible || !isTabActive) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
       var t = clock.getElapsedTime();
 
       if (demo.update()) {
         screenTex.needsUpdate = true;
       }
 
-      // Smooth finish color morphing
+      // Smooth finish + mode accent transitions
       bodyMat.color.lerp(targetBodyColor, 0.1);
       strapMat.color.lerp(targetStrapColor, 0.1);
       keeperMat.color.lerp(targetKeeperColor, 0.1);
       bodyMat.metalness += (targetMetal - bodyMat.metalness) * 0.1;
       bodyMat.roughness += (targetRough - bodyMat.roughness) * 0.1;
 
-      // Update caustic shader uniforms
+      caustic.uniforms.uAccent.value.lerp(targetAccentColor, 0.08);
+      coverGlass.uniforms.uAccent.value.lerp(targetAccentColor, 0.08);
+      bounceLight.color.lerp(targetAccentColor, 0.08);
+      haloMatA.color.lerp(targetAccentColor, 0.08);
+      orbNodeMat.color.lerp(targetAccentColor, 0.08);
+      bokeh.uniforms.uColor.value.lerp(targetAccentColor, 0.08);
+
       if (!reduceMotion) {
         caustic.uniforms.uTime.value = t;
+        bokeh.uniforms.uTime.value = t;
+        coverGlass.uniforms.uTime.value = t;
       }
       caustic.uniforms.uMouse.value.x += (hover.x - caustic.uniforms.uMouse.value.x) * 0.05;
       caustic.uniforms.uMouse.value.y += (-hover.y - caustic.uniforms.uMouse.value.y) * 0.05;
 
-      // Entrance scale settle
       scaleCur += (1.0 - scaleCur) * 0.08;
       watchGroup.scale.setScalar(scaleCur);
 
-      // Gentle scroll parallax
-      var scrollTilt = reduceMotion ? 0 : Math.min(0.24, (window.scrollY || 0) * 0.00045);
+      var scrollTilt = reduceMotion ? 0 : Math.min(0.22, (window.scrollY || 0) * 0.00042);
 
       if (!drag.active) {
-        var idleY = (reduceMotion ? -0.24 : -0.26 + Math.sin(t * 0.58) * 0.12 + hover.x * 0.24) + flipImpulse;
-        var idleX = (reduceMotion ? 0.05 : 0.06 + Math.cos(t * 0.48) * 0.035 + hover.y * 0.14) + scrollTilt;
-        rot.ty += (idleY - rot.ty) * 0.045;
-        rot.tx += (idleX - rot.tx) * 0.045;
+        if (freeAngle) {
+          rot.ty += vel.y;
+          rot.tx = Math.max(-1.2, Math.min(1.2, rot.tx + vel.x));
+          vel.x *= 0.92;
+          vel.y *= 0.92;
+        } else {
+          var idleY = (reduceMotion ? -0.24 : -0.26 + Math.sin(t * 0.58) * 0.12 + hover.x * 0.26) + flipImpulse;
+          var idleX = (reduceMotion ? 0.05 : 0.06 + Math.cos(t * 0.48) * 0.035 + hover.y * 0.15) + scrollTilt;
+          rot.ty += (idleY - rot.ty) * 0.05;
+          rot.tx += (idleX - rot.tx) * 0.05;
+        }
       }
       flipImpulse *= 0.86;
 
-      rot.x += (rot.tx - rot.x) * 0.12;
-      rot.y += (rot.ty - rot.y) * 0.12;
+      rot.x += (rot.tx - rot.x) * 0.13;
+      rot.y += (rot.ty - rot.y) * 0.13;
 
       watchGroup.rotation.x = rot.x;
       watchGroup.rotation.y = rot.y;
+
+      coverGlass.uniforms.uTilt.value.set(
+        Math.sin(rot.y) + hover.x * 0.35,
+        Math.sin(rot.x) - hover.y * 0.25
+      );
 
       var floatY = reduceMotion ? 0.1 : 0.1 + Math.sin(t * 1.05) * 0.05;
       watchGroup.position.y = floatY;
@@ -656,14 +878,15 @@
       shadowPlane.scale.set(sScale, sScale, 1);
 
       if (!reduceMotion) {
-        haloRing.rotation.z = t * 0.12;
-        motes.rotation.y = t * 0.04 + hover.x * 0.12;
-        motes.rotation.x = hover.y * 0.08;
+        haloRingA.rotation.z = t * 0.18;
+        haloRingB.rotation.z = -t * 0.11;
+        bokeh.points.rotation.y = t * 0.035 + hover.x * 0.1;
+        bokeh.points.rotation.x = hover.y * 0.06;
       }
 
       renderer.render(scene, camera);
     }
-    animate();
+    rafId = requestAnimationFrame(animate);
   }
 
   initWatchScene();
