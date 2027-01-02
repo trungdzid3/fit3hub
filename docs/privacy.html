@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chính sách bảo mật - Fit3 Hub</title>
+  <meta name="description" content="Chính sách bảo mật Fit3 Hub: Google OAuth, Google Home APIs, mã hóa AndroidKeyStore AES-256-GCM và quyền thu hồi dữ liệu.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .policy-hero {
+      padding: 40px 0 20px;
+    }
+    .policy-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+    }
+    .policy-updated {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-bottom: 48px;
+    }
+    .policy-card {
+      padding: 24px;
+    }
+    .policy-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+    }
+    .policy-card p,
+    .policy-card li {
+      font-size: 0.97rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+    .policy-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .policy-card a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("fit3-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+
+      var l = null;
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var q = qs.get("lang");
+        if (q === "vi" || q === "en") {
+          l = q;
+          try { localStorage.setItem("fit3-lang", l); } catch (e) {}
+        }
+      } catch (e) {}
+      if (l !== "vi" && l !== "en") {
+        try { l = localStorage.getItem("fit3-lang"); } catch (e) {}
+      }
+      if (l !== "vi" && l !== "en") {
+        var navLang = (navigator.language || navigator.userLanguage || "vi").toLowerCase();
+        l = navLang.indexOf("vi") === 0 ? "vi" : "en";
+      }
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.lang = l;
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Điều hướng chính" data-i18n-aria="nav.aria">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/logo.png" alt="" width="36" height="36">
+          <span>Fit3 Hub</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="index.html" data-i18n="nav.home">Trang chủ</a>
+          <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch to English">
+            <span data-lang-label>EN</span>
+          </button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện sáng tối">
+            <svg class="theme-icon" data-theme-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span data-theme-label>Tối</span>
+          </button>
+          <a class="btn-nav" href="https://github.com/trungdzid3/fit3hub/releases/latest/download/Fit3-Map.apk" download="Fit3-Map.apk" data-i18n="nav.download">Tải APK</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main wrap">
+    <section class="policy-hero" aria-labelledby="policy-heading">
+      <h1 id="policy-heading" class="policy-title" data-i18n="hero.title">Chính sách bảo mật Fit3 Hub</h1>
+      <p class="policy-updated" data-i18n="hero.updated">Cập nhật lần cuối: 2026-01-02 · Áp dụng cho Fit3 Hub Android &amp; Google Home Integration</p>
+    </section>
+
+    <section class="policy-grid" aria-label="Chi tiết chính sách bảo mật">
+      <article class="surface-card policy-card">
+        <h2 data-i18n="s1.title">1. Phạm vi sử dụng Google OAuth &amp; Google Home APIs</h2>
+        <p data-i18n="s1.p1">Khi bạn kết nối tài khoản Google với tính năng Nhà thông minh trong Fit3 Hub, ứng dụng chỉ sử dụng Google OAuth và Google Home APIs để đọc danh sách thiết bị và gửi lệnh bật/tắt hoặc điều khiển thiết bị theo thao tác trực tiếp của bạn.</p>
+        <p data-i18n="s1.p2">Mục đích duy nhất là đồng bộ trạng thái và cho phép bạn điều khiển các thiết bị nhà thông minh từ đồng hồ Samsung Galaxy Fit 3 của chính bạn.</p>
+      </article>
+
+      <article class="surface-card policy-card">
+        <h2 data-i18n="s2.title">2. Lưu trữ cục bộ &amp; Mã hóa AndroidKeyStore AES-256-GCM</h2>
+        <p data-i18n="s2.p1">Toàn bộ mã thông báo OAuth (access token / refresh token) và thông tin xác thực được lưu trữ cục bộ ngay trên điện thoại của bạn và được mã hóa bằng phần cứng/hệ thống AndroidKeyStore với thuật toán AES-256-GCM.</p>
+        <p data-i18n="s2.p2">Máy chủ Fit3 Hub không lưu trữ OAuth token hay mật khẩu tài khoản Google của bạn. Khi bạn đăng ký slot sử dụng Google Home (giới hạn 100 slot thử nghiệm), máy chủ chỉ lưu địa chỉ Gmail và địa chỉ MAC của đồng hồ để xác thực quyền truy cập slot.</p>
+      </article>
+
+      <article class="surface-card policy-card">
+        <h2 data-i18n="s3.title">3. Cam kết không bán hoặc chia sẻ dữ liệu cá nhân</h2>
+        <p data-i18n="s3.p1">Fit3 Hub cam kết không bán, không cho thuê, không trao đổi và không chia sẻ dữ liệu cá nhân, địa chỉ Gmail, danh sách thiết bị nhà thông minh hoặc bất kỳ dữ liệu nào thu được từ Google APIs cho bên thứ ba phục vụ quảng cáo, tiếp thị hay khai thác thương mại.</p>
+      </article>
+
+      <article class="surface-card policy-card">
+        <h2 data-i18n="s4.title">4. Thu hồi quyền truy cập OAuth &amp; Yêu cầu xóa slot Gmail</h2>
+        <p data-i18n="s4.p1">Bạn có toàn quyền kiểm soát dữ liệu của mình và có thể ngắt kết nối bất kỳ lúc nào:</p>
+        <ul>
+          <li data-i18n="s4.li1">Thu hồi quyền OAuth của Fit3 Hub trực tiếp trong trang quản lý tài khoản Google tại: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+          <li data-i18n="s4.li2">Đăng xuất hoặc xóa cấu hình Nhà thông minh trong ứng dụng Fit3 Hub để xóa ngay token đã mã hóa trên thiết bị.</li>
+          <li data-i18n="s4.li3">Để yêu cầu xóa địa chỉ Gmail và MAC đồng hồ khỏi danh sách 100 slot Google Home trên máy chủ, vui lòng gửi yêu cầu qua <a href="https://github.com/trungdzid3/fit3hub/issues" target="_blank" rel="noopener">GitHub Issues</a> kèm địa chỉ Gmail và MAC cần xóa; chúng tôi sẽ xử lý và thu hồi slot ngay lập tức.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-meta" data-i18n="footer.meta">Fit3 Hub cho Samsung Galaxy Fit 3 (SM-R390, R390XXU0AZA3).</div>
+      <div class="footer-actions">
+        <a class="footer-link" href="index.html" data-i18n="footer.home">Trang chủ</a>
+        <a class="footer-link" href="https://github.com/trungdzid3/fit3hub/releases" target="_blank" rel="noopener" data-i18n="footer.history">Lịch sử phiên bản</a>
+        <a class="btn-nav" href="https://github.com/trungdzid3/fit3hub/releases/latest/download/Fit3-Map.apk" download="Fit3-Map.apk" data-i18n="footer.download">Tải bản mới nhất</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      var MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+      var I18N = {
+        vi: {
+          "doc.title": "Chính sách bảo mật - Fit3 Hub",
+          "doc.desc": "Chính sách bảo mật Fit3 Hub: Google OAuth, Google Home APIs, mã hóa AndroidKeyStore AES-256-GCM và quyền thu hồi dữ liệu.",
+          "nav.aria": "Điều hướng chính",
+          "nav.home": "Trang chủ",
+          "nav.download": "Tải APK",
+          "lang.toggleText": "EN",
+          "lang.toggleAria": "Switch to English",
+          "theme.toLight": "Sáng",
+          "theme.toDark": "Tối",
+          "theme.ariaToLight": "Chuyển sang giao diện sáng",
+          "theme.ariaToDark": "Chuyển sang giao diện tối",
+          "hero.title": "Chính sách bảo mật Fit3 Hub",
+          "hero.updated": "Cập nhật lần cuối: 2026-01-02 · Áp dụng cho Fit3 Hub Android & Google Home Integration",
+          "s1.title": "1. Phạm vi sử dụng Google OAuth & Google Home APIs",
+          "s1.p1": "Khi bạn kết nối tài khoản Google với tính năng Nhà thông minh trong Fit3 Hub, ứng dụng chỉ sử dụng Google OAuth và Google Home APIs để đọc danh sách thiết bị và gửi lệnh bật/tắt hoặc điều khiển thiết bị theo thao tác trực tiếp của bạn.",
+          "s1.p2": "Mục đích duy nhất là đồng bộ trạng thái và cho phép bạn điều khiển các thiết bị nhà thông minh từ đồng hồ Samsung Galaxy Fit 3 của chính bạn.",
+          "s2.title": "2. Lưu trữ cục bộ & Mã hóa AndroidKeyStore AES-256-GCM",
+          "s2.p1": "Toàn bộ mã thông báo OAuth (access token / refresh token) và thông tin xác thực được lưu trữ cục bộ ngay trên điện thoại của bạn và được mã hóa bằng phần cứng/hệ thống AndroidKeyStore với thuật toán AES-256-GCM.",
+          "s2.p2": "Máy chủ Fit3 Hub không lưu trữ OAuth token hay mật khẩu tài khoản Google của bạn. Khi bạn đăng ký slot sử dụng Google Home (giới hạn 100 slot thử nghiệm), máy chủ chỉ lưu địa chỉ Gmail và địa chỉ MAC của đồng hồ để xác thực quyền truy cập slot.",
+          "s3.title": "3. Cam kết không bán hoặc chia sẻ dữ liệu cá nhân",
+          "s3.p1": "Fit3 Hub cam kết không bán, không cho thuê, không trao đổi và không chia sẻ dữ liệu cá nhân, địa chỉ Gmail, danh sách thiết bị nhà thông minh hoặc bất kỳ dữ liệu nào thu được từ Google APIs cho bên thứ ba phục vụ quảng cáo, tiếp thị hay khai thác thương mại.",
+          "s4.title": "4. Thu hồi quyền truy cập OAuth & Yêu cầu xóa slot Gmail",
+          "s4.p1": "Bạn có toàn quyền kiểm soát dữ liệu của mình và có thể ngắt kết nối bất kỳ lúc nào:",
+          "s4.li1": 'Thu hồi quyền OAuth của Fit3 Hub trực tiếp trong trang quản lý tài khoản Google tại: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.',
+          "s4.li2": "Đăng xuất hoặc xóa cấu hình Nhà thông minh trong ứng dụng Fit3 Hub để xóa ngay token đã mã hóa trên thiết bị.",
+          "s4.li3": 'Để yêu cầu xóa địa chỉ Gmail và MAC đồng hồ khỏi danh sách 100 slot Google Home trên máy chủ, vui lòng gửi yêu cầu qua <a href="https://github.com/trungdzid3/fit3hub/issues" target="_blank" rel="noopener">GitHub Issues</a> kèm địa chỉ Gmail và MAC cần xóa; chúng tôi sẽ xử lý và thu hồi slot ngay lập tức.',
+          "footer.meta": "Fit3 Hub cho Samsung Galaxy Fit 3 (SM-R390, R390XXU0AZA3).",
+          "footer.home": "Trang chủ",
+          "footer.history": "Lịch sử phiên bản",
+          "footer.download": "Tải bản mới nhất"
+        },
+        en: {
+          "doc.title": "Privacy Policy - Fit3 Hub",
+          "doc.desc": "Fit3 Hub Privacy Policy: Google OAuth, Google Home APIs, local AndroidKeyStore AES-256-GCM encryption, and data revocation.",
+          "nav.aria": "Primary navigation",
+          "nav.home": "Home",
+          "nav.download": "Download",
+          "lang.toggleText": "VI",
+          "lang.toggleAria": "Chuyển sang tiếng Việt",
+          "theme.toLight": "Light",
+          "theme.toDark": "Dark",
+          "theme.ariaToLight": "Switch to light mode",
+          "theme.ariaToDark": "Switch to dark mode",
+          "hero.title": "Fit3 Hub Privacy Policy",
+          "hero.updated": "Last updated: 2026-01-02 · Applies to Fit3 Hub Android & Google Home Integration",
+          "s1.title": "1. Scope of Google OAuth & Google Home APIs",
+          "s1.p1": "When you connect your Google account to Smart Home in Fit3 Hub, the app uses Google OAuth and Google Home APIs solely to read your smart home device list and send control commands initiated directly by you.",
+          "s1.p2": "Its sole purpose is to sync device states and let you control your smart home devices from your Samsung Galaxy Fit 3.",
+          "s2.title": "2. Local Storage & AndroidKeyStore AES-256-GCM Encryption",
+          "s2.p1": "All OAuth tokens (access token / refresh token) and credentials are stored locally on your phone and encrypted using AndroidKeyStore AES-256-GCM.",
+          "s2.p2": "Fit3 Hub servers never store your Google OAuth tokens or password. When you request a Google Home slot (100-slot cap), only your Gmail address and watch MAC are stored to manage slot access.",
+          "s3.title": "3. Zero Selling or Sharing of Personal Data",
+          "s3.p1": "Fit3 Hub does not sell, rent, trade, or share your personal data, Gmail address, smart home device list, or any data obtained from Google APIs with third parties for advertising, marketing, or commercial purposes.",
+          "s4.title": "4. Revoking OAuth Access & Requesting Gmail Slot Removal",
+          "s4.p1": "You remain in full control of your data and can disconnect at any time:",
+          "s4.li1": 'Revoke Fit3 Hub OAuth permissions directly in your Google Account settings at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.',
+          "s4.li2": "Sign out or remove your Smart Home configuration inside Fit3 Hub to immediately delete locally encrypted tokens.",
+          "s4.li3": 'To request removal of your Gmail address and watch MAC from the 100-slot Google Home list on our server, please open a request on <a href="https://github.com/trungdzid3/fit3hub/issues" target="_blank" rel="noopener">GitHub Issues</a> with your Gmail and MAC; we will revoke and delete the slot promptly.',
+          "footer.meta": "Fit3 Hub for Samsung Galaxy Fit 3 (SM-R390, R390XXU0AZA3).",
+          "footer.home": "Home",
+          "footer.history": "Release history",
+          "footer.download": "Download latest"
+        }
+      };
+
+      function getActiveLang() {
+        return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi";
+      }
+
+      function getActiveTheme() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function tr(key, lang) {
+        var dict = I18N[lang || getActiveLang()] || I18N.vi;
+        return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (I18N.vi[key] || "");
+      }
+
+      function syncThemeButton(theme) {
+        var lang = getActiveLang();
+        var label = document.querySelector("[data-theme-label]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var btn = document.querySelector("[data-theme-toggle]");
+        var isDark = theme === "dark";
+        if (label) label.textContent = tr(isDark ? "theme.toLight" : "theme.toDark", lang);
+        if (icon) icon.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+        if (btn) {
+          btn.setAttribute("aria-label", tr(isDark ? "theme.ariaToLight" : "theme.ariaToDark", lang));
+          btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        }
+      }
+
+      function applyLang(lang) {
+        var next = lang === "en" ? "en" : "vi";
+        document.documentElement.setAttribute("data-lang", next);
+        document.documentElement.lang = next;
+        try { localStorage.setItem("fit3-lang", next); } catch (e) {}
+
+        document.title = tr("doc.title", next);
+        var descEl = document.querySelector('meta[name="description"]');
+        if (descEl) descEl.setAttribute("content", tr("doc.desc", next));
+
+        var htmlKeys = { "s4.li1": true, "s4.li3": true };
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (htmlKeys[key]) {
+            nodes[i].innerHTML = tr(key, next);
+          } else {
+            nodes[i].textContent = tr(key, next);
+          }
+        }
+
+        var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+        for (var j = 0; j < ariaNodes.length; j++) {
+          ariaNodes[j].setAttribute("aria-label", tr(ariaNodes[j].getAttribute("data-i18n-aria"), next));
+        }
+
+        var langBtn = document.querySelector("[data-lang-toggle]");
+        var langLabel = document.querySelector("[data-lang-label]");
+        if (langLabel) langLabel.textContent = tr("lang.toggleText", next);
+        if (langBtn) langBtn.setAttribute("aria-label", tr("lang.toggleAria", next));
+
+        syncThemeButton(getActiveTheme());
+      }
+
+      var langBtn = document.querySelector("[data-lang-toggle]");
+      if (langBtn) {
+        langBtn.addEventListener("click", function () {
+          applyLang(getActiveLang() === "en" ? "vi" : "en");
+        });
+      }
+
+      var themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = getActiveTheme() === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("fit3-theme", next); } catch (e) {}
+          syncThemeButton(next);
+        });
+      }
+
+      applyLang(getActiveLang());
+    })();
+  </script>
+</body>
+</html>

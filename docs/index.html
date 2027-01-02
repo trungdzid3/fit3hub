@@ -311,6 +311,7 @@
     <div class="wrap footer-inner">
       <div class="footer-meta" data-i18n="footer.meta">Fit3 Hub cho Samsung Galaxy Fit 3 (SM-R390, R390XXU0AZA3).</div>
       <div class="footer-actions">
+        <a class="footer-link" href="privacy.html" id="footerPrivacyLink">Chính sách bảo mật</a>
         <a class="footer-link" href="https://github.com/trungdzid3/fit3hub/releases" target="_blank" rel="noopener" data-i18n="footer.history">Lịch sử phiên bản</a>
         <a class="btn-nav" href="https://github.com/trungdzid3/fit3hub/releases/latest/download/Fit3-Map.apk" download="Fit3-Map.apk" data-apk-download data-i18n="footer.download">Tải bản mới nhất</a>
       </div>
@@ -321,5 +322,22 @@
   <script src="watch-demo.js" defer></script>
   <script src="three-scene.js" defer></script>
   <script src="app.js" defer></script>
+  <script>
+    (function () {
+      var el = document.getElementById("footerPrivacyLink");
+      if (!el) return;
+      function syncPrivacyLink() {
+        var lang = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi";
+        el.textContent = lang === "en" ? "Privacy Policy" : "Chính sách bảo mật";
+      }
+      syncPrivacyLink();
+      if (window.MutationObserver) {
+        new MutationObserver(syncPrivacyLink).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-lang"]
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
